@@ -40,6 +40,10 @@
     return now - lastHitAt <= 1350 ? previous + 1 : 1;
   }
 
+  function canChainAttack(previousHit, comboWindow) {
+    return Boolean(previousHit) && Number(comboWindow) > 0;
+  }
+
   function getMatchWinner(playerRounds, rivalRounds) {
     if (playerRounds >= 2) return 'player';
     if (rivalRounds >= 2) return 'rival';
@@ -65,6 +69,7 @@
     isInRange: isInRange,
     resolveDamage: resolveDamage,
     nextCombo: nextCombo,
+    canChainAttack: canChainAttack,
     getMatchWinner: getMatchWinner,
     clampPosition: clampPosition,
     formatTimer: formatTimer,

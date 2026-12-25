@@ -67,6 +67,7 @@
       action: 'idle',
       attack: null,
       hitstun: 0,
+      comboOpen: 0,
       blocking: false,
       aiClock: 0.35,
       aiGuard: 0,
@@ -162,7 +163,12 @@
   }
 
   function startAttack(fighter, kind) {
-    if (state.phase !== 'fight' || fighter.hitstun > 0 || fighter.attack) return false;
+    if (state.phase !== 'fight' || fighter.hitstun > 0) return false;
+    if (fighter.attack) {
+      const mayChain = fighter.side === 'player' && core.canChainAttack(fighter.attack.hit, fighter.comboOpen);
+      if (!mayChain) return false;
+      fighter.attack = null;
+    }
     const attack = core.getAttack(kind);
     if (!attack) return false;
     if (kind === 'special' && !core.canUseSpecial(fighter.meter)) {
@@ -175,6 +181,7 @@
     }
     fighter.blocking = false;
     fighter.attack = Object.assign({ elapsed: 0, hit: false }, attack);
+    fighter.comboOpen = 0;
     fighter.action = 'attack';
     return true;
   }
@@ -187,6 +194,7 @@
     const isGuarded = defender.blocking && defender.facing === -attacker.facing;
     const result = core.resolveDamage(kind, isGuarded);
     defender.health = Math.max(0, defender.health - result.damage);
+    attacker.comboOpen = isGuarded ? 0 : 0.46;
     defender.hitstun = result.hitstun;
     defender.vx = attacker.facing * result.knockback;
     defender.action = isGuarded ? 'block' : 'hit';
@@ -329,6 +337,8 @@
 
   function update(dt) {
     state.elapsed += dt;
+    player.comboOpen = Math.max(0, player.comboOpen - dt);
+    rival.comboOpen = Math.max(0, rival.comboOpen - dt);
     if (state.phase === 'idle' || state.phase === 'matchover') return;
     if (state.phase === 'roundover') {
       state.phaseTime -= dt;
@@ -484,6 +494,25 @@
     ctx.fill();
     ctx.restore();
 
+    if (side === 'rival') {
+      ctx.save();
+      ctx.globalAlpha = 0.86;
+      ctx.fillStyle = '#17142a';
+      ctx.strokeStyle = 'rgba(185, 166, 255, .78)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-15, -139);
+      ctx.lineTo(-42, -120);
+      ctx.lineTo(-48, -67);
+      ctx.lineTo(-62, -7);
+      ctx.lineTo(-24, -28);
+      ctx.lineTo(-9, -80);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     const armor = ctx.createLinearGradient(-24, -165, 30, -8);
     armor.addColorStop(0, bright);
     armor.addColorStop(0.18, accent);
@@ -591,6 +620,22 @@
     ctx.lineTo(0, -108);
     ctx.lineTo(8, -115);
     ctx.stroke();
+    if (side === 'player') {
+      ctx.strokeStyle = 'rgba(208, 255, 231, .92)';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.arc(0, -104, 14 + Math.sin(state.elapsed * 5) * 1.2, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(185, 166, 255, .34)';
+      ctx.beginPath();
+      ctx.moveTo(-10, -111);
+      ctx.lineTo(0, -121);
+      ctx.lineTo(10, -111);
+      ctx.lineTo(0, -96);
+      ctx.closePath();
+      ctx.fill();
+    }
     ctx.fillStyle = bright;
     ctx.shadowColor = accent;
     ctx.shadowBlur = 13;
@@ -598,6 +643,22 @@
     ctx.shadowBlur = 0;
 
     // Shoulder plates.
+    if (side === 'rival') {
+      ctx.fillStyle = '#17142a';
+      ctx.strokeStyle = 'rgba(185, 166, 255, .9)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-20, -136);
+      ctx.lineTo(-31, -149);
+      ctx.lineTo(-11, -145);
+      ctx.lineTo(0, -151);
+      ctx.lineTo(12, -144);
+      ctx.lineTo(31, -149);
+      ctx.lineTo(19, -132);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
     ctx.fillStyle = dark;
     ctx.strokeStyle = accent;
     ctx.lineWidth = 1.4;
@@ -668,12 +729,23 @@
     // Helmet crest and face visor.
     ctx.fillStyle = side === 'player' ? '#c8ffe3' : '#e0d7ff';
     ctx.beginPath();
-    ctx.moveTo(-17, -174);
-    ctx.lineTo(-9, -194);
-    ctx.lineTo(10, -190);
-    ctx.lineTo(19, -174);
-    ctx.lineTo(7, -179);
-    ctx.lineTo(-7, -179);
+    if (side === 'player') {
+      ctx.moveTo(-17, -174);
+      ctx.lineTo(-9, -194);
+      ctx.lineTo(10, -190);
+      ctx.lineTo(19, -174);
+      ctx.lineTo(7, -179);
+      ctx.lineTo(-7, -179);
+    } else {
+      ctx.moveTo(-17, -174);
+      ctx.lineTo(-24, -195);
+      ctx.lineTo(-5, -187);
+      ctx.lineTo(8, -193);
+      ctx.lineTo(23, -201);
+      ctx.lineTo(18, -174);
+      ctx.lineTo(6, -180);
+      ctx.lineTo(-7, -179);
+    }
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = '#050b0c';

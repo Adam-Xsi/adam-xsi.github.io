@@ -38,6 +38,12 @@ test('combo count chains hits only inside the timing window', () => {
   assert.equal(FightCore.nextCombo(4, 1000, 2400), 1);
 });
 
+test('clean hits open a chain window but a miss or expired window cannot chain', () => {
+  assert.equal(FightCore.canChainAttack(true, 0.25), true);
+  assert.equal(FightCore.canChainAttack(true, 0), false);
+  assert.equal(FightCore.canChainAttack(false, 0.25), false);
+});
+
 test('best-of-three match stops after either fighter wins twice', () => {
   assert.equal(FightCore.getMatchWinner(2, 0), 'player');
   assert.equal(FightCore.getMatchWinner(1, 2), 'rival');

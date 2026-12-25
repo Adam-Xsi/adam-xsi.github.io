@@ -8,7 +8,7 @@ A premium, Matrix-inspired personal website exploring intelligence, engineering,
 - Restrained graphite surfaces, emerald/cyan light, technical editorial typography, and responsive layouts.
 - Three connected domains: intelligence, engineering, and business.
 - Browser-side Process Simulator preview matching the equations in Adam's Python repository.
-- An original 2D arcade fighting arena: Nova vs. Warden, with keyboard/touch controls, spacing, attacks, guard, hit-stun, combo tracking, a charge meter, special attacks, a CPU opponent, and best-of-three rounds.
+- An original 2D arcade fighting arena: Nova vs. Warden, with keyboard/touch controls, spacing, attacks, guard, hit-stun, chained combo cancels after clean hits, a charge meter, special attacks, a CPU opponent, and best-of-three rounds.
 - Eve, a lightweight local JavaScript guide using intent recognition and prepared response variations.
 - No third-party runtime libraries, analytics, visitor profiling, AI inference, or chat API.
 
@@ -38,7 +38,7 @@ A premium, Matrix-inspired personal website exploring intelligence, engineering,
 - **U**: Overdrive special (requires 55% meter).
 - Touch controls are available beneath the arena on smaller screens.
 
-The opponent is a local rule-based CPU, not a networked player. The fighters and stage are drawn procedurally with Canvas 2D; no copyrighted game characters, game sprites, music, or external game assets are bundled. The mechanics are an original, compact arcade-fighting prototype, not a commercial fighting-game engine.
+Clean hits briefly open a cancel window so the next attack can chain before the previous move's full recovery ends. The opponent is a local rule-based CPU, not a networked player. The fighters and stage are drawn procedurally with Canvas 2D; no copyrighted game characters, game sprites, music, or external game assets are bundled. The mechanics are an original, compact arcade-fighting prototype, not a commercial fighting-game engine.
 
 ## Eve is not an AI service
 
