@@ -1,67 +1,35 @@
-TAP version 13
-# Subtest: safeCalculate respects operator precedence and scientific functions
-ok 1 - safeCalculate respects operator precedence and scientific functions
-  ---
-  duration_ms: 2.83435
-  type: 'test'
-  ...
-# Subtest: safeCalculate rejects unsupported syntax and non-finite results
-ok 2 - safeCalculate rejects unsupported syntax and non-finite results
-  ---
-  duration_ms: 3.400591
-  type: 'test'
-  ...
-# Subtest: unit conversion handles length, pressure, and temperature
-ok 3 - unit conversion handles length, pressure, and temperature
-  ---
-  duration_ms: 0.844149
-  type: 'test'
-  ...
-# Subtest: unit conversion rejects incompatible units and below-absolute-zero values
-ok 4 - unit conversion rejects incompatible units and below-absolute-zero values
-  ---
-  duration_ms: 0.390497
-  type: 'test'
-  ...
-# Subtest: process model matches the graph equations and enforces slider limits
-ok 5 - process model matches the graph equations and enforces slider limits
-  ---
-  duration_ms: 0.511629
-  type: 'test'
-  ...
-# Subtest: unit conversion preserves SI prefix and bit/byte case distinctions
-ok 6 - unit conversion preserves SI prefix and bit/byte case distinctions
-  ---
-  duration_ms: 0.583057
-  type: 'test'
-  ...
-# Subtest: message preparation preserves the newest prompt when old tab history reaches the context budget
-ok 7 - message preparation preserves the newest prompt when old tab history reaches the context budget
-  ---
-  duration_ms: 0.290636
-  type: 'test'
-  ...
-# Subtest: message preparation rejects a single overlong message
-ok 8 - message preparation rejects a single overlong message
-  ---
-  duration_ms: 0.267762
-  type: 'test'
-  ...
-1..8
-# tests 8
-# suites 0
-# pass 8
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 119.673093
+# XSI Matrix Premium — verification report
 
-Additional release checks:
-- HTML structure parsed successfully.
-- 57 unique HTML IDs; no duplicates.
-- All 13 local HTML asset references exist.
-- site.webmanifest, vercel.json, and knowledge/adam.json parse as valid JSON.
-- Legacy non-Latin signature characters and decorative signature glyph are absent from the site and README.
-- JavaScript syntax checks passed for brand.js, app.js, and api/chat.js.
-- Visual browser screenshot test was not completed in this container; verify final spacing on a real desktop and phone before public launch.
+## Source revision checked
+
+Implementation commit: eeedf9821dc7d9c22e51f97f0242de7e4b89e9db
+GitHub Actions workflow: Quality checks
+Workflow run: https://github.com/Adam-Xsi/adam-xsi.github.io/actions/runs/51855514298
+
+## Automated verification
+
+Result: PASSED
+
+- JavaScript syntax: all files matching scripts/*.js passed node --check.
+- Unit tests: 10 passed, 0 failed, 0 skipped.
+- Eve tests cover English/Russian greetings, help and identity intent, project descriptions and destinations, X/GitHub links, fallback behaviour, empty messages, and deterministic response variants.
+- Process-model tests compare calculations to the repository equation and verify the documented parameter bounds, including rejection of non-finite input.
+
+The successful run checked the same application code as the current branch. The later change containing this report only updates documentation.
+
+## Not yet measured
+
+- A rendered desktop/mobile browser review has not been completed as part of this automated run.
+- Lighthouse scores and real-user Core Web Vitals have not been collected.
+- The deployment preview has not been treated as a production acceptance test.
+
+Performance goals for post-deployment validation:
+- LCP ≤ 2.5 s.
+- INP ≤ 200 ms.
+- CLS ≤ 0.1.
+
+These are recommended good thresholds, not measured results.
+
+## Release state
+
+The redesign is available in the matrix-premium-redesign branch and pull request #1. The production main branch has not been changed or merged by this work.

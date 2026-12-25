@@ -1,127 +1,84 @@
-# Adam — Quiet Intelligence
+# XSI — Systems in Motion
 
-An intentionally minimal, responsive personal page with a scientific Process Simulator preview and Eve, Adam's conversational website assistant.
+A premium, matrix-inspired personal website exploring intelligence, engineering, and business. The project is static, modular, and intentionally dependency-free.
 
-**Design principle:** Extremely simple outside. Exceptionally capable inside.
+## Experience
 
-## Design direction
+- Cinematic first screen with a restrained Matrix-style character field, radar geometry, and a short first-visit reveal.
+- Deep graphite surfaces, emerald and cyan light, technical labels, and responsive editorial sections.
+- Three connected domains: intelligence, engineering, and business.
+- A real browser-side Process Simulator preview matching the equations in Adam's Python repository.
+- Two local mini-games: a growing sequence-memory protocol and a reaction-time test.
+- Eve, a lightweight local JavaScript guide using intent recognition and prepared response variations.
+- No third-party runtime libraries, analytics, visitor profiling, AI inference, or chat API.
 
-The visual system takes inspiration from restrained aerospace and deep-tech editorial design: pure black, thin Inter Tight display typography, Inter body copy, quiet hairlines, cinematic negative space, and no decorative brand clutter. It is an independent design, not a reproduction of another company's identity.
+## Architecture
 
-The top-left Adam mark opens a compact menu for X and GitHub. On a first visit in each browser tab, a short black loading screen reveals the Adam mark and fades away. The homepage remains a single-screen composition.
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Semantic page structure, navigation, project, games, Eve panel |
+| `styles.css` | Design tokens, layout, components, responsive rules, reduced-motion support |
+| `scripts/effects.js` | Matrix canvas, first-visit reveal, visibility-aware effects, section reveals |
+| `scripts/process-model.js` | Validated, testable scientific model equations and parameter limits |
+| `scripts/lab.js` | Responsive canvas plot and parameter controls |
+| `scripts/games.js` | Sequence memory and reaction-time games |
+| `scripts/eve-core.js` | Testable intent matching and prepared response sets |
+| `scripts/eve-ui.js` | Eve conversation interface; local DOM only |
+| `scripts/app.js` | Navigation and page-level behaviour |
+| `knowledge/adam.json` | Curated reference material retained for future static content work |
+| `tests/eve-core.test.js` | Deterministic unit tests for Eve's intent engine |
 
-## Final layout refinement
+## Eve is not an AI service
 
-This release is rebuilt from the stable pre-regression assistant bundle. Eve uses the premium translucent orb asset (`eve-orb-premium.webp`) both beside `Adam` in the bottom-left identity group and in the chat header. The launcher is transparent and circular, with no square tile or frame. On desktop, the project area has a viewport-bounded internal scroll region when its scientific controls are expanded; the top-left Adam menu exposes X and GitHub without covering the graph. On mobile, the project returns to normal document flow and the page scrolls naturally.
+Eve executes entirely in the browser. She recognises a known set of greetings and topics, then selects a prepared response. The current implementation does not call an LLM, AI provider, remote API, serverless function, or conversation database. Unsupported questions receive an honest limitation message.
 
-## What's included
+Eve can introduce the Process Simulator, explain the site's scientific approach, and link visitors to the public GitHub and X profiles. She does not access or index the X timeline. Conversation text is kept in the current page memory only.
 
-- Black-and-white single-screen homepage; it remains visually restrained.
-- Responsive chart with etch-rate / deposition views, linear/log scales, pressure comparison, drag-to-zoom, hover readouts, parameter controls, and CSV export.
-- CSV rows include model version, parameter values, and model constants so the exported data is reproducible.
-- Eve uses a custom translucent, iridescent orbital avatar with restrained idle, thinking, and response states. The orb sits immediately to the right of Adam's signature in the bottom-left identity group; its circular silhouette has no square tile, frame, or card. X and GitHub are available from the top-left Adam menu. Eve opens only when a visitor selects her. There is no proactive messaging, pointer tracking, visitor profiling, or behaviour recording.
-- Light, calm chat interface with a welcome introduction, contextual topic starters, progressive streaming, stop, new chat, copy, retry, and source links.
-- Current-tab chat history only (`sessionStorage`); no conversation database is created by this project.
-- Structured Adam knowledge in `knowledge/adam.json`, with distinctions between repository facts, Adam-supplied views, speculative theses, and evidence limitations.
-- Open research lookup through arXiv, Crossref, and OpenAlex, plus Wikipedia reference lookup and GitHub repository search.
-- Server-side calculator, unit conversion with SI case-sensitive prefix handling (for example mW vs MW and Mb vs MB), plus rejection of ambiguous unsupported symbols such as mM, and the exact simplified equations used by the website's Process Simulator preview.
-- SVG and PNG favicons derived from the Adam A mark, Apple Touch Icon, installable web-manifest icons, Open Graph / X card metadata, skip link, reduced-motion support, browser security headers, and `robots.txt`.
+## Process Simulator model
 
-## Free AI connection
+The preview mirrors the simplified equations in [Adam-Xsi/process-simulator](https://github.com/Adam-Xsi/process-simulator):
 
-Eve uses Cloudflare Workers AI with the pinned model `@cf/zai-org/glm-4.7-flash`. Cloudflare currently documents a shared free allowance of 10,000 Neurons per account per day, resetting at 00:00 UTC. Adam and all visitors share the same daily account allowance. There is no paid fallback and no automatic paid upgrade.
+- Etch rate: `r = k × F × exp(−Ea / (kB × T)) × √(P / 100)`
+- Deposited thickness: `d = r × 0.3 × t`
+- Constants: `k = 0.02`, `Ea = 0.5 eV`, and `kB = 8.617 × 10⁻⁵ eV/K`.
 
-To keep AI inference at $0, keep the Cloudflare account on Workers Free. If the daily free allowance is exhausted, model requests fail until the allowance resets. Free service is quota-limited and not guaranteed or unlimited. Provider limits and pricing can change.
+The preview retains the repository's input ranges: 300–800 K, 10–200 Pa, 10–300 s, and 10–300 sccm.
 
-1. Create a Cloudflare account.
-2. Keep it on the Workers Free plan.
-3. In Workers AI, create a REST API token with Workers AI permissions and copy the Account ID.
-4. Import this repository into Vercel under the Hobby plan, only for personal and non-commercial use.
-5. Add these Vercel environment variables:
-   - `CLOUDFLARE_ACCOUNT_ID`
-   - `CLOUDFLARE_API_TOKEN`
-6. Redeploy, then open the deployed HTTPS site and open Eve. The `GET /api/chat` health check will show `Available` only when both server variables are present.
+This is a simplified, single-step educational model. It is not calibrated against industrial fabrication data, does not model plasma chemistry or chamber geometry, and does not produce measured manufacturing results. The interface labels this limitation explicitly.
 
-Official references:
-- [Cloudflare Workers AI pricing and free allocation](https://developers.cloudflare.com/workers-ai/platform/pricing/)
-- [GLM-4.7-Flash model](https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/)
-- [Cloudflare Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/)
-- [Vercel Hobby plan](https://vercel.com/docs/plans/hobby)
-- [Vercel terms](https://vercel.com/legal/terms)
+## Performance and accessibility
 
-Vercel Hobby is for personal, non-commercial use. A commercial site needs a hosting plan whose terms permit that use. Do not put API credentials in HTML, browser JavaScript, GitHub, or a public `.env` file.
+- No framework, bundler, package installation, remote font dependency, or third-party runtime script.
+- The Matrix canvas uses a capped pixel ratio and draw rate, and pauses when the hero leaves view or the browser tab is hidden.
+- Decorative motion respects `prefers-reduced-motion`.
+- Content and links remain available when decorative effects are disabled.
+- Semantic landmarks, keyboard-operable controls, visible focus states, responsive layouts, and readable contrast are included.
 
-## Eve's capabilities and boundaries
+Core Web Vitals are targets to measure after deployment, not reported measurements:
+- LCP ≤ 2.5 s
+- INP ≤ 200 ms
+- CLS ≤ 0.1
 
-- Natural conversation in the visitor's language.
-- Explains Adam's supplied perspectives, public links, and Process Simulator without inventing biographical details.
-- Research lookup: arXiv, Crossref, OpenAlex, Wikipedia, and GitHub public endpoints. This is not general web search, live news, stock-market data, private repository access, or X timeline search.
-- Calculator and supported unit conversions.
-- A process-model tool that mirrors the simplified website preview equations and enforces the visible chart's parameter ranges.
-- Source links are shown only for records actually returned by open-source endpoints.
-- Public-source content is treated as untrusted reference material, not instructions.
+Run Lighthouse on both mobile and desktop after publishing, and inspect real-device results before treating these targets as achieved.
 
-Eve cannot read Adam's X timeline in this deployment. If a visitor asks about an individual post, Eve asks for the post URL or explains the limitation. Adam's opinions are labelled as Adam-supplied views; forecasts are not described as facts.
+## Run locally
 
-## Privacy and abuse controls
+Open `index.html` in a modern browser. Everything on the page is client-side.
 
-- No analytics or behavioural-profiling code is added.
-- Eve's character does not follow the pointer or track the visitor.
-- The API applies a short-lived, best-effort IP-based request limit for abuse prevention; it is not used for visitor analytics or identity profiling.
-- Conversation history remains in the current tab's `sessionStorage`.
-- The API applies a temporary in-memory limit of 12 chat requests per 10 minutes for each observed IP bucket. Serverless instances do not share this memory, so it is only a best-effort guard, not a distributed abuse-control system. Keep Cloudflare Workers Free limits enabled; for a larger public audience, add a Cloudflare edge rate-limit layer before opening unrestricted access.
-- Requests are processed by Cloudflare Workers AI. Search requests contact the public research/reference providers listed above.
-- Visitors should not enter passwords, financial account details, health information, or other sensitive data.
+Run the deterministic intent tests with Node.js:
 
-## Local preview and testing
+    node --test tests/eve-core.test.js
 
-Open `index.html` for the static design and local quick replies. Full AI responses require the deployed `/api/chat` function and Cloudflare credentials.
+No build command is required.
 
-Run backend unit tests:
+## Deployment
 
-```bash
-node --test tests/backend.test.js
-```
+This repository, `Adam-Xsi/adam-xsi.github.io`, is already named as a GitHub Pages user site. In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose `main`, and select the repository root. No Cloudflare credentials, Vercel environment variables, or server-side API deployment are required.
 
-Run JavaScript syntax checks:
+The same static project can be hosted on any static web host.
 
-```bash
-node --check api/chat.js
-node --check app.js
-```
+## Public links
 
-## Important scientific limitation
-
-The Process Simulator is a simplified, single-step educational model, not a calibrated industrial fabrication simulator. The interactive chart and Eve's process-model tool intentionally disclose that limitation. No uncertainty band is shown because the project does not currently provide a calibrated uncertainty model or experimental validation data.
-
-## Domain-dependent finalisation
-
-The domain has not been supplied, so this project deliberately does not invent a canonical URL or absolute sitemap address. After choosing a permanent domain:
-
-- set absolute `og:image` and `twitter:image` URLs to `https://YOUR-DOMAIN/og-image.png`;
-- add `og:url` and a canonical link;
-- create `sitemap.xml` with the real domain;
-- test social previews and indexing after deployment.
-
-
-## GitHub upload and deployment (Russian guide)
-
-See [`GITHUB-SETUP-RU.md`](./GITHUB-SETUP-RU.md) for the recommended repository name, upload steps, and the important distinction between GitHub Pages static hosting and the live Eve API deployment.
-
-## Project files
-
-- `index.html` — homepage, scientific chart, Eve UI, and the minimal brand menu / loading shell.
-- `brand.js` — one-time loading reveal and accessible X / GitHub disclosure menu.
-- `eve-orb-premium.webp` — optimized transparent premium assistant orb used by the launcher and chat header.
-- `adam-mark.webp` — the silver A mark used in the top-left social menu, one-time loading reveal, and site identity.
-- `app.js` — scientific graph interactions and Eve chat client, separated from HTML so script CSP can remain strict (`script-src 'self'`).
-- `api/chat.js` — Cloudflare Workers AI, calculator, unit conversion, Process Simulator model, open research lookup, streaming, health endpoint, and best-effort rate guard.
-- `knowledge/adam.json` — structured, curated Adam knowledge base.
-- `favicon.svg`, `icon-16.png`, `icon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png`, `site.webmanifest`, `robots.txt` — browser and sharing identity.
-- `vercel.json` — route limits and security headers.
-- `tests/backend.test.js` — deterministic backend tests.
-
-
-## Current visual identity
-
-The visible signature is **Adam** only. The previous decorative star and non-Latin characters have been removed from the site. The former top-right social icons are now available from one compact Adam mark control in the upper-left. The mark also appears briefly in a black, centered first-load reveal (once per tab; skipped for reduced-motion users).
+- GitHub profile: https://github.com/Adam-Xsi
+- Process Simulator: https://github.com/Adam-Xsi/process-simulator
+- X profile: https://x.com/AdamXMars
