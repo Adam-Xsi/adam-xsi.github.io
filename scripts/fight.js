@@ -164,16 +164,16 @@
 
   function startAttack(fighter, kind) {
     if (state.phase !== 'fight' || fighter.hitstun > 0) return false;
-    if (fighter.attack) {
-      const mayChain = fighter.side === 'player' && core.canChainAttack(fighter.attack.hit, fighter.comboOpen);
-      if (!mayChain) return false;
-      fighter.attack = null;
-    }
     const attack = core.getAttack(kind);
     if (!attack) return false;
     if (kind === 'special' && !core.canUseSpecial(fighter.meter)) {
       if (fighter.side === 'player') setStatus('SUPER METER NEEDS 55%', 'CHARGE');
       return false;
+    }
+    if (fighter.attack) {
+      const mayChain = fighter.side === 'player' && core.canChainAttack(fighter.attack.hit, fighter.comboOpen);
+      if (!mayChain) return false;
+      fighter.attack = null;
     }
     if (kind === 'special') {
       fighter.meter -= attack.cost;
