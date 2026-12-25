@@ -19,7 +19,7 @@
       ] },
     { key: 'project', pattern: /(process simulator|semiconductor|etch|deposition|process model|симулятор|полупровод|травлен|осажден|осаждение)/i,
       replies: [
-        'Process Simulator is an educational Python model exploring semiconductor etching and deposition. Its simplified model uses temperature, pressure, process time, and gas flow. The preview on this page follows the repository equations.',
+        'Process Simulator is an educational model for semiconductor etching and deposition, implemented in Python. Its simplified model uses temperature, pressure, process time, and gas flow. The preview on this page follows the repository equations.',
         'The project models an Arrhenius-type etch rate and a simplified deposition thickness. It is a single-step educational model, not a calibrated industrial fab simulator or a plasma-chemistry solver.'
       ],
       links: [{ label: 'Open Process Simulator on GitHub', url: 'https://github.com/Adam-Xsi/process-simulator' }] },
