@@ -20,8 +20,14 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
-          for file in scripts/*.js; do
+          for file in scripts/*.js tests/*.js; do
             node --check "$file"
           done
       - name: Run deterministic tests
-        run: node --test tests/eve-core.test.js
+        run: node --test tests/*.test.js
+      - name: Verify the retired mini-games are not shipped
+        run: |
+          ! grep -q 'scripts/games.js' index.html
+          ! grep -q 'reflex-game\|sequence-game' index.html
+          test -f scripts/fight.js
+          test -f scripts/fight-core.js
