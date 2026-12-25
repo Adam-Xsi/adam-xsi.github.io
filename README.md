@@ -16,18 +16,18 @@ A premium, Matrix-inspired personal website exploring intelligence, engineering,
 
 | Path | Purpose |
 | --- | --- |
-| \`index.html\` | Semantic page structure, navigation, projects, combat arena, and Eve panel |
-| \`styles.css\` | Design tokens, layout, components, arena UI, responsive rules, and reduced-motion support |
-| \`scripts/effects.js\` | Matrix rain, parallax, scroll progress, first-visit reveal, and section reveals |
-| \`scripts/process-model.js\` | Validated, testable scientific model equations and parameter limits |
-| \`scripts/lab.js\` | Responsive canvas plot and parameter controls |
-| \`scripts/fight-core.js\` | Pure combat rules, hit ranges, damage, guard chip, combo timing, and match state helpers |
-| \`scripts/fight.js\` | Canvas renderer, original vector fighters, arena physics, CPU opponent, input, particles, and HUD |
-| \`scripts/eve-core.js\` | Testable intent matching and prepared response sets |
-| \`scripts/eve-ui.js\` | Eve conversation interface; local DOM only |
-| \`scripts/app.js\` | Navigation and page-level behaviour |
-| \`knowledge/adam.json\` | Curated reference material retained for future static content work |
-| \`tests/*.test.js\` | Deterministic unit tests for Eve, the process model, and combat rules |
+| index.html | Semantic page structure, navigation, projects, combat arena, and Eve panel |
+| styles.css | Design tokens, layout, components, arena UI, responsive rules, and reduced-motion support |
+| scripts/effects.js | Matrix rain, parallax, scroll progress, first-visit reveal, and section reveals |
+| scripts/process-model.js | Validated, testable scientific model equations and parameter limits |
+| scripts/lab.js | Responsive canvas plot and parameter controls |
+| scripts/fight-core.js | Pure combat rules, hit ranges, damage, guard chip, combo timing, and match state helpers |
+| scripts/fight.js | Canvas renderer, original vector fighters, arena physics, CPU opponent, input, particles, and HUD |
+| scripts/eve-core.js | Testable intent matching and prepared response sets |
+| scripts/eve-ui.js | Eve conversation interface; local DOM only |
+| scripts/app.js | Navigation and page-level behaviour |
+| knowledge/adam.json | Curated reference material retained for future static content work |
+| tests/*.test.js | Deterministic unit tests for Eve, the process model, and combat rules |
 
 ## Combat controls
 
@@ -50,9 +50,9 @@ Eve can introduce the Process Simulator, explain the site's scientific approach,
 
 The preview mirrors the simplified equations in [Adam-Xsi/process-simulator](https://github.com/Adam-Xsi/process-simulator):
 
-- Etch rate: \`r = k × F × exp(−Ea / (kB × T)) × √(P / 100)\`
-- Deposited thickness: \`d = r × 0.3 × t\`
-- Constants: \`k = 0.02\`, \`Ea = 0.5 eV\`, and \`kB = 8.617 × 10⁻⁵ eV/K\`.
+- Etch rate: r = k × F × exp(−Ea / (kB × T)) × √(P / 100)
+- Deposited thickness: d = r × 0.3 × t
+- Constants: k = 0.02, Ea = 0.5 eV, and kB = 8.617 × 10⁻⁵ eV/K.
 
 The preview retains the repository's input ranges: 300–800 K, 10–200 Pa, 10–300 s, and 10–300 sccm.
 
@@ -63,7 +63,7 @@ This is a simplified, single-step educational model. It is not calibrated agains
 - No framework, bundler, package installation, remote font dependency, or third-party runtime script.
 - Matrix rain is capped by pixel ratio and frame rate, and pauses when the hero leaves view or the browser tab is hidden.
 - The fighting engine only simulates while its section is visible; Canvas resolution is capped for predictable rendering cost.
-- Decorative motion respects \`prefers-reduced-motion\`.
+- Decorative motion respects the prefers-reduced-motion setting.
 - Semantic landmarks, keyboard-operable controls, visible focus states, screen-reader announcements, touch input, and responsive layouts are included.
 
 Core Web Vitals are targets to measure after deployment, not reported measurements:
@@ -75,7 +75,7 @@ Run Lighthouse on mobile and desktop after publishing, and inspect real-device r
 
 ## Run locally
 
-Open \`index.html\` in a modern browser. Everything on the page is client-side.
+Open index.html in a modern browser. Everything on the page is client-side.
 
 Run deterministic tests with Node.js:
 
@@ -85,7 +85,7 @@ No build command is required.
 
 ## Deployment
 
-This is a static GitHub Pages user site: [adam-xsi.github.io](https://adam-xsi.github.io/). In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose \`main\`, and select the repository root. No Cloudflare credentials, Vercel environment variables, or server-side API deployment are required.
+This is a static GitHub Pages user site: [adam-xsi.github.io](https://adam-xsi.github.io/). In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose main, and select the repository root. No Cloudflare credentials, Vercel environment variables, or server-side API deployment are required.
 
 The same static project can be hosted on any static web host.
 

@@ -98,6 +98,10 @@
   }
 
   function announceStart() {
+    keys.clear();
+    particles.length = 0;
+    state.hitStop = 0;
+    state.shake = 0;
     state.phase = 'fight';
     state.clock = 60;
     state.phaseTime = 0;
@@ -179,6 +183,7 @@
     const kind = attacker.attack.name;
     const attack = attacker.attack;
     if (!core.isInRange(attacker.x, defender.x, attacker.facing, attack.range)) return;
+    if (Math.abs(attacker.y - defender.y) > 112 && kind !== 'special') return;
     const isGuarded = defender.blocking && defender.facing === -attacker.facing;
     const result = core.resolveDamage(kind, isGuarded);
     defender.health = Math.max(0, defender.health - result.damage);
@@ -203,7 +208,7 @@
         ui.combo.innerHTML = '<strong>' + state.playerCombo + '</strong><span>HIT COMBO</span>';
       }
     }
-    if (isGuarded) setStatus('GUARD BREAK / CHIP DAMAGE', 'BLOCK');
+    if (isGuarded) setStatus('GUARD / CHIP DAMAGE', 'BLOCK');
     else setStatus(kind === 'special' ? 'SIGNAL OVERDRIVE' : 'CLEAN HIT', 'IMPACT');
     updateHud();
   }
@@ -289,7 +294,7 @@
 
       if (fighter.aiClock <= 0 && distance < 185 && !fighter.blocking) {
         const choice = Math.random();
-        const kind = choice > 0.83 ? 'heavy' : (choice > 0.42 ? 'light' : 'kick');
+        const kind = core.canUseSpecial(fighter.meter) && choice > 0.94 ? 'special' : (choice > 0.83 ? 'heavy' : (choice > 0.42 ? 'light' : 'kick'));
         startAttack(fighter, kind);
         fighter.aiClock = 0.72 + Math.random() * 0.72;
       } else if (fighter.aiClock <= 0) {
@@ -512,7 +517,7 @@
     ctx.fill();
 
     // Forward leg.
-    const frontKnee = fighter.action === 'kick' ? -5 : 17;
+    const frontKnee = active && attack && attack.name === 'kick' ? -7 : 17;
     ctx.strokeStyle = armor;
     ctx.lineWidth = 19;
     ctx.beginPath();
@@ -810,6 +815,9 @@
   };
 
   window.addEventListener('keydown', (event) => {
+    const target = event.target;
+    if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    if (target && target.isContentEditable) return;
     const key = event.key.toLowerCase();
     if (key === 'enter' && state.phase !== 'fight' && state.phase !== 'roundover') {
       beginMatch();

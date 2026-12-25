@@ -63,7 +63,8 @@
       for (let part = stream.length; part >= 0; part -= 1) {
         const y = headY - part * 17;
         if (y < -16 || y > height + 12) continue;
-        const glyphIndex = Math.floor((row + part + stream.tick * 20) % glyphs.length);
+        const glyphRaw = Math.floor(row + part + stream.tick * 20);
+        const glyphIndex = ((glyphRaw % glyphs.length) + glyphs.length) % glyphs.length;
         const glyph = glyphs[glyphIndex] === ' ' ? (Math.random() > 0.5 ? '0' : '1') : glyphs[glyphIndex];
         const alpha = part === 0 ? 0.88 : Math.max(0.025, stream.brightness * (1 - part / (stream.length + 1)));
         ctx.fillStyle = part === 0
