@@ -1,14 +1,14 @@
 # XSI — Systems in Motion
 
-A premium, matrix-inspired personal website exploring intelligence, engineering, and business. The project is static, modular, and intentionally dependency-free.
+A premium, Matrix-inspired personal website exploring intelligence, engineering, and business. The project is static, modular, and intentionally dependency-free.
 
 ## Experience
 
-- Cinematic first screen with a restrained Matrix-style character field, radar geometry, and a short first-visit reveal.
-- Deep graphite surfaces, emerald and cyan light, technical labels, and responsive editorial sections.
+- Cinematic first screen with custom binary/Matrix rain, radar geometry, a lightweight first-visit reveal, and scroll progress.
+- Restrained graphite surfaces, emerald/cyan light, technical editorial typography, and responsive layouts.
 - Three connected domains: intelligence, engineering, and business.
-- A real browser-side Process Simulator preview matching the equations in Adam's Python repository.
-- Two local mini-games: a growing sequence-memory protocol and a reaction-time test.
+- Browser-side Process Simulator preview matching the equations in Adam's Python repository.
+- An original 2D arcade fighting arena: Nova vs. Warden, with keyboard/touch controls, spacing, attacks, guard, hit-stun, combo tracking, a charge meter, special attacks, a CPU opponent, and best-of-three rounds.
 - Eve, a lightweight local JavaScript guide using intent recognition and prepared response variations.
 - No third-party runtime libraries, analytics, visitor profiling, AI inference, or chat API.
 
@@ -16,17 +16,29 @@ A premium, matrix-inspired personal website exploring intelligence, engineering,
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Semantic page structure, navigation, project, games, Eve panel |
-| `styles.css` | Design tokens, layout, components, responsive rules, reduced-motion support |
-| `scripts/effects.js` | Matrix canvas, first-visit reveal, visibility-aware effects, section reveals |
-| `scripts/process-model.js` | Validated, testable scientific model equations and parameter limits |
-| `scripts/lab.js` | Responsive canvas plot and parameter controls |
-| `scripts/games.js` | Sequence memory and reaction-time games |
-| `scripts/eve-core.js` | Testable intent matching and prepared response sets |
-| `scripts/eve-ui.js` | Eve conversation interface; local DOM only |
-| `scripts/app.js` | Navigation and page-level behaviour |
-| `knowledge/adam.json` | Curated reference material retained for future static content work |
-| `tests/eve-core.test.js` | Deterministic unit tests for Eve's intent engine |
+| \`index.html\` | Semantic page structure, navigation, projects, combat arena, and Eve panel |
+| \`styles.css\` | Design tokens, layout, components, arena UI, responsive rules, and reduced-motion support |
+| \`scripts/effects.js\` | Matrix rain, parallax, scroll progress, first-visit reveal, and section reveals |
+| \`scripts/process-model.js\` | Validated, testable scientific model equations and parameter limits |
+| \`scripts/lab.js\` | Responsive canvas plot and parameter controls |
+| \`scripts/fight-core.js\` | Pure combat rules, hit ranges, damage, guard chip, combo timing, and match state helpers |
+| \`scripts/fight.js\` | Canvas renderer, original vector fighters, arena physics, CPU opponent, input, particles, and HUD |
+| \`scripts/eve-core.js\` | Testable intent matching and prepared response sets |
+| \`scripts/eve-ui.js\` | Eve conversation interface; local DOM only |
+| \`scripts/app.js\` | Navigation and page-level behaviour |
+| \`knowledge/adam.json\` | Curated reference material retained for future static content work |
+| \`tests/*.test.js\` | Deterministic unit tests for Eve, the process model, and combat rules |
+
+## Combat controls
+
+- **A / D** or left/right arrows: move.
+- **W** or up arrow: jump.
+- **S** or down arrow: guard.
+- **J**: light punch; **K**: heavy strike; **L**: kick.
+- **U**: Overdrive special (requires 55% meter).
+- Touch controls are available beneath the arena on smaller screens.
+
+The opponent is a local rule-based CPU, not a networked player. The fighters and stage are drawn procedurally with Canvas 2D; no copyrighted game characters, game sprites, music, or external game assets are bundled. The mechanics are an original, compact arcade-fighting prototype, not a commercial fighting-game engine.
 
 ## Eve is not an AI service
 
@@ -38,9 +50,9 @@ Eve can introduce the Process Simulator, explain the site's scientific approach,
 
 The preview mirrors the simplified equations in [Adam-Xsi/process-simulator](https://github.com/Adam-Xsi/process-simulator):
 
-- Etch rate: `r = k × F × exp(−Ea / (kB × T)) × √(P / 100)`
-- Deposited thickness: `d = r × 0.3 × t`
-- Constants: `k = 0.02`, `Ea = 0.5 eV`, and `kB = 8.617 × 10⁻⁵ eV/K`.
+- Etch rate: \`r = k × F × exp(−Ea / (kB × T)) × √(P / 100)\`
+- Deposited thickness: \`d = r × 0.3 × t\`
+- Constants: \`k = 0.02\`, \`Ea = 0.5 eV\`, and \`kB = 8.617 × 10⁻⁵ eV/K\`.
 
 The preview retains the repository's input ranges: 300–800 K, 10–200 Pa, 10–300 s, and 10–300 sccm.
 
@@ -49,31 +61,31 @@ This is a simplified, single-step educational model. It is not calibrated agains
 ## Performance and accessibility
 
 - No framework, bundler, package installation, remote font dependency, or third-party runtime script.
-- The Matrix canvas uses a capped pixel ratio and draw rate, and pauses when the hero leaves view or the browser tab is hidden.
-- Decorative motion respects `prefers-reduced-motion`.
-- Content and links remain available when decorative effects are disabled.
-- Semantic landmarks, keyboard-operable controls, visible focus states, responsive layouts, and readable contrast are included.
+- Matrix rain is capped by pixel ratio and frame rate, and pauses when the hero leaves view or the browser tab is hidden.
+- The fighting engine only simulates while its section is visible; Canvas resolution is capped for predictable rendering cost.
+- Decorative motion respects \`prefers-reduced-motion\`.
+- Semantic landmarks, keyboard-operable controls, visible focus states, screen-reader announcements, touch input, and responsive layouts are included.
 
 Core Web Vitals are targets to measure after deployment, not reported measurements:
 - LCP ≤ 2.5 s
 - INP ≤ 200 ms
 - CLS ≤ 0.1
 
-Run Lighthouse on both mobile and desktop after publishing, and inspect real-device results before treating these targets as achieved.
+Run Lighthouse on mobile and desktop after publishing, and inspect real-device results before treating these targets as achieved.
 
 ## Run locally
 
-Open `index.html` in a modern browser. Everything on the page is client-side.
+Open \`index.html\` in a modern browser. Everything on the page is client-side.
 
-Run the deterministic intent tests with Node.js:
+Run deterministic tests with Node.js:
 
-    node --test tests/eve-core.test.js
+    node --test tests/*.test.js
 
 No build command is required.
 
 ## Deployment
 
-This repository, `Adam-Xsi/adam-xsi.github.io`, is already named as a GitHub Pages user site. In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose `main`, and select the repository root. No Cloudflare credentials, Vercel environment variables, or server-side API deployment are required.
+This is a static GitHub Pages user site: [adam-xsi.github.io](https://adam-xsi.github.io/). In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose \`main\`, and select the repository root. No Cloudflare credentials, Vercel environment variables, or server-side API deployment are required.
 
 The same static project can be hosted on any static web host.
 
