@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:locale" content="en_US">
+  <meta name="author" content="Adam">
+  <meta name="description" content="Adam explores the intersection of intelligence, engineering, and business — through scientific curiosity, technical projects, and long-term thinking.">
+  <meta property="og:title" content="Adam">
+  <meta property="og:description" content="Intelligence · Engineering · Business">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:alt" content="Adam — Intelligence, Engineering, Business">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adam">
+  <meta name="twitter:description" content="Intelligence · Engineering · Business">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Adam — Intelligence, Engineering, Business">
+  <meta property="og:type" content="website">
+  <title>Adam</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" as="image" href="./adam-mark.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./eve-orb-premium.webp" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --fg: #f3f3f3;
+      --muted: #858585;
+      --quiet: #626262;
+      --line: #252525;
+      --line-strong: #414141;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --display: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0; min-width: 320px; min-height: 100svh; overflow-x: hidden;
+      background: var(--bg); color: var(--fg); font-family: var(--sans);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 1px solid #c9c9c9; outline-offset: 4px; border-radius: 2px;
+    }
+    button { color: inherit; font: inherit; }
+
+    .frame {
+      position: relative; width: min(100%, 1680px); min-height: 100svh;
+      margin: 0 auto; padding: clamp(26px, 3.15vw, 54px); overflow: visible;
+    }
+
+    .brand-area { position: absolute; z-index: 50; top: clamp(24px, 3.15vw, 52px); left: clamp(26px, 3.35vw, 58px); }
+    .brand-trigger { appearance: none; display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0; border: 0; background: transparent; color: #f3f3f3; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+    .brand-mark { display: block; width: 34px; height: 34px; object-fit: contain; transition: opacity 180ms ease, transform 220ms ease; }
+    .brand-trigger:hover .brand-mark { opacity: .9; transform: translateY(-1px); }
+    .brand-wordmark { font-family: var(--display); font-size: 16px; font-weight: 400; letter-spacing: -.025em; }
+    .brand-menu { position: absolute; top: calc(100% + 11px); left: 0; z-index: 70; width: 176px; padding: 5px 0; border-top: 1px solid rgba(237,237,238,.28); border-bottom: 1px solid rgba(237,237,238,.16); background: rgba(0,0,0,.97); box-shadow: 0 16px 34px rgba(0,0,0,.3); }
+    .brand-menu[hidden] { display: none !important; }
+    .brand-menu-link { display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 7px 4px; color: rgba(237,237,238,.78); font: 12px/1.2 var(--sans); transition: color 150ms ease, opacity 150ms ease; }
+    .brand-menu-link:hover { color: #fff; }
+    .brand-menu-icon { display: block; width: 17px; height: 17px; color: #e9e9e9; flex: 0 0 17px; }
+    .x-menu-icon { font: 20px/17px Arial, Helvetica, sans-serif; }
+    .brand-menu-arrow { margin-left: auto; color: #777; font-size: 12px; }
+    .boot-screen { position: fixed; z-index: 6000; inset: 0; display: grid; place-items: center; background: #000; opacity: 1; visibility: visible; pointer-events: none; transition: opacity 520ms cubic-bezier(.2,.7,.2,1), visibility 0s linear 520ms; }
+    .boot-screen.is-hidden { opacity: 0; visibility: hidden; }
+    .boot-mark { display: block; width: clamp(66px, 7vw, 92px); height: auto; object-fit: contain; filter: drop-shadow(0 0 24px rgba(235,240,255,.12)); animation: boot-mark-in 780ms cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes boot-mark-in { from { opacity: 0; transform: scale(.94); filter: blur(3px) drop-shadow(0 0 0 rgba(235,240,255,0)); } to { opacity: 1; transform: scale(1); filter: blur(0) drop-shadow(0 0 24px rgba(235,240,255,.12)); } }
+
+    .intro {
+      position: absolute; left: clamp(26px, 3.35vw, 58px); top: 32%;
+      transform: translateY(-50%); width: min(610px, 52vw);
+    }
+    .intro h1 {
+      margin: 0; max-width: 570px; color: var(--fg);
+      font-family: var(--display); font-size: clamp(36px, 3.55vw, 54px); line-height: 1.035;
+      font-weight: 300; letter-spacing: -.041em;
+    }
+    .intro p {
+      margin: 19px 0 0; color: rgba(237,237,238,.62); font-size: 13px;
+      line-height: 1.65; font-weight: 400; letter-spacing: .005em;
+    }
+
+    /* Bottom-left identity: the original signature, with Eve quietly beside it. */
+    .bottom-identity {
+      position: absolute; z-index: 30; left: clamp(26px, 3.35vw, 58px);
+      bottom: clamp(19px, 2.4vw, 40px); right: auto; width: max-content;
+      display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px;
+    }
+    .signature {
+      position: static; color: #e8e8e8; font-family: var(--display);
+      font-size: 14px; line-height: 1; font-weight: 400; letter-spacing: -.02em; white-space: nowrap;
+    }
+
+    /* The project stays in the lower-right area from the supplied reference. */
+    .project {
+      position: absolute; z-index: 1; right: clamp(32px, 4.7vw, 80px); bottom: clamp(26px, 3.15vw, 54px);
+      width: min(38vw, 640px); min-width: 470px;
+      /* Expanded scientific controls scroll inside the project area instead of covering header links. */
+      max-height: calc(100svh - 132px); overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: #333 transparent;
+    }
+    .project::-webkit-scrollbar { width: 3px; }
+    .project::-webkit-scrollbar-thumb { background: #343434; border-radius: 3px; }
+    .project-rule { width: 100%; height: 1px; margin-bottom: 13px; background: var(--line); }
+    .project-eyebrow {
+      margin: 0; color: rgba(237,237,238,.42); font: 10px/1.45 var(--mono);
+      letter-spacing: .11em; text-transform: uppercase;
+    }
+
+    .chart-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 13px; margin-bottom: 5px; min-height: 27px;
+    }
+    .metric-tabs { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    .metric-tab, .tool-button {
+      appearance: none; border: 0; border-radius: 0; background: transparent;
+      padding: 4px 0; color: #777; cursor: pointer;
+      font: 9px/1.3 var(--mono); letter-spacing: .075em; white-space: nowrap;
+      transition: color 150ms ease, opacity 150ms ease;
+    }
+    .metric-tab[aria-pressed="true"] { color: #f1f1f1; }
+    .metric-tab:hover, .tool-button:hover { color: #fff; }
+    .chart-tools { display: flex; align-items: center; gap: 12px; }
+    .tool-button { color: #777; font-size: 9px; }
+    .tool-button[aria-pressed="true"] { color: #f1f1f1; }
+    .tool-button:disabled { opacity: .32; cursor: default; }
+    .chart-wrap { position: relative; width: 100%; height: 160px; }
+    .chart { display: block; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; user-select: none; }
+    @media (max-width: 760px) { .chart-tick { font-size: 10px; } .chart-axis-title { font-size: 9px; } }
+    .chart-grid { stroke: #242424; stroke-width: .8; vector-effect: non-scaling-stroke; }
+    .chart-axis { stroke: #515151; stroke-width: .85; vector-effect: non-scaling-stroke; }
+    .chart-curve {
+      fill: none; stroke: #f0f0f0; stroke-width: 1.65; stroke-linecap: round;
+      stroke-linejoin: round; vector-effect: non-scaling-stroke;
+    }
+    .compare-curve {
+      fill: none; stroke: #777; stroke-width: 1.05; stroke-dasharray: 4 4;
+      opacity: .8; vector-effect: non-scaling-stroke;
+    }
+    .chart-tick { fill: #777; font: 10px var(--mono); font-variant-numeric: tabular-nums; }
+    .chart-axis-title { fill: #777; font: 9px var(--mono); letter-spacing: .025em; }
+    .chart-axis-y { }
+    .selected-line { stroke: #9a9a9a; stroke-width: .85; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+    .selected-point { fill: #f5f5f5; stroke: #000; stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+    .hover-line { stroke: #777; stroke-width: .75; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+    .hover-point { fill: #fff; stroke: #000; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .selection { fill: rgba(235,235,235,.08); stroke: #777; stroke-width: .8; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+    .plot-hit { fill: transparent; cursor: crosshair; }
+    .chart-tooltip {
+      position: absolute; z-index: 3; display: none; pointer-events: none;
+      min-width: 128px; padding: 8px 9px; border: 1px solid #303030;
+      background: rgba(8,8,8,.96); color: #eee; font: 10px/1.55 var(--mono);
+      box-shadow: 0 5px 22px rgba(0,0,0,.3); font-variant-numeric: tabular-nums;
+    }
+    .chart-tooltip strong { display: block; color: #fff; font-weight: 500; }
+    .chart-readout {
+      display: flex; justify-content: space-between; gap: 12px; margin-top: -1px;
+      color: #737373; font: 9px/1.45 var(--mono); font-variant-numeric: tabular-nums;
+    }
+    .chart-readout strong { color: #ddd; font-weight: 400; }
+    .legend {
+      display: none; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-top: 7px; color: #777; font: 9px/1.3 var(--mono);
+    }
+    .legend.visible { display: flex; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 14px; height: 1px; background: #aaa; }
+    .legend-swatch.main { height: 2px; background: #eee; }
+    .legend-swatch.dash { height: 0; border-top: 1px dashed #777; background: transparent; }
+
+    .project-title {
+      margin: 13px 0 0; color: #f0f0f0; font-family: var(--display); font-size: 21px;
+      line-height: 1.25; font-weight: 400; letter-spacing: -.028em;
+    }
+    .project-description {
+      margin: 6px 0 0; color: rgba(237,237,238,.62); font-size: 13px;
+      line-height: 1.5; font-weight: 400;
+    }
+    .project-link {
+      display: inline-block; margin-top: 9px; color: #e2e2e2;
+      font-size: 12px; line-height: 1.45; letter-spacing: .005em;
+      opacity: .9; transition: opacity 160ms ease;
+    }
+    .project-link:hover { opacity: 1; }
+    .arrow { display: inline-block; transition: transform 160ms ease; }
+    .project-link:hover .arrow { transform: translate(2px, -2px); }
+
+    .parameters {
+      margin-top: 10px; border-top: 1px solid #1d1d1d;
+    }
+    .parameters summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 0 1px; color: #858585; cursor: pointer; list-style: none;
+      font: 9px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+      user-select: none;
+    }
+    .parameters summary::-webkit-details-marker { display: none; }
+    .parameters summary::after { content: "+"; color: #aaa; font: 13px/1 var(--sans); }
+    .parameters[open] summary::after { content: "−"; }
+    .controls-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 13px 20px;
+      padding: 13px 0 3px;
+    }
+    .control { min-width: 0; }
+    .control-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 8px; margin-bottom: 5px; color: #9a9a9a;
+      font-size: 10px; line-height: 1.4;
+    }
+    .control output {
+      color: #eee; font: 10px/1.4 var(--mono); font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      display: block; width: 100%; height: 16px; margin: 0; padding: 0;
+      background: transparent; cursor: pointer; accent-color: #e5e5e5;
+      -webkit-appearance: none; appearance: none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: #464646; border-radius: 2px; }
+    input[type="range"]::-moz-range-track { height: 2px; background: #464646; border-radius: 2px; }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 10px; height: 10px; margin-top: -4px; border: 1px solid #000;
+      border-radius: 50%; background: #ededed; -webkit-appearance: none;
+    }
+    input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 1px solid #000; border-radius: 50%; background: #ededed; }
+    .parameter-foot {
+      display: flex; justify-content: space-between; gap: 10px; margin-top: 12px;
+      color: #666; font: 9px/1.45 var(--mono);
+    }
+    .parameter-foot strong { color: #bcbcbc; font-weight: 400; }
+    .model-note { margin: 7px 0 0; color: #5f5f5f; font-size: 9px; line-height: 1.45; }
+    .model-insight { margin-top: 11px; border-top: 1px solid #202020; }
+    .model-insight summary { padding: 9px 0 3px; color: #8a8a8a; cursor: pointer; list-style: none; font: 9px/1.45 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .model-insight summary::-webkit-details-marker { display: none; }
+    .model-insight summary::after { content: "+"; float: right; color: #aaa; font: 13px/1 var(--sans); }
+    .model-insight[open] summary::after { content: "−"; }
+    .model-equations { display: grid; gap: 7px; padding: 8px 0; }
+    .model-equations p { margin: 0; color: #888; font-size: 10px; line-height: 1.5; }
+    .model-equations strong { display: block; margin-bottom: 3px; color: #c6c6c6; font-weight: 500; }
+    .model-equations code { display: block; color: #eee; font: 10px/1.6 var(--mono); overflow-wrap: anywhere; }
+    .sensitivity-caption { margin: 4px 0 6px; color: #777; font-size: 9px; line-height: 1.5; }
+    .sensitivity-table { width: 100%; border-collapse: collapse; color: #aaa; font: 9px/1.5 var(--mono); }
+    .sensitivity-table th, .sensitivity-table td { padding: 6px 4px; border-bottom: 1px solid #222; text-align: left; }
+    .sensitivity-table th { color: #777; font-weight: 400; }
+    .sensitivity-table td:last-child { color: #eee; text-align: right; }
+    .metric-tab, .tool-button { min-height: 28px; padding-top: 7px; padding-bottom: 7px; }
+    .parameters summary { min-height: 32px; }
+
+    @media (max-width: 1000px) and (min-width: 761px) {
+      .project { width: min(44vw, 570px); min-width: 420px; }
+      .chart-wrap { height: 185px; }
+      .intro { width: 43vw; }
+    }
+    @media (max-width: 760px) {
+      .frame {
+        display: flex; flex-direction: column; min-height: 100svh;
+        padding: max(22px, env(safe-area-inset-top)) max(23px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(23px, env(safe-area-inset-left));
+        overflow: visible;
+      }
+      .brand-area { position: absolute; top: max(18px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); }
+      .intro { position: static; transform: none; width: min(100%, 540px); margin-top: clamp(92px, 14svh, 124px); }
+      .intro h1 { font-size: clamp(32px, 8vw, 44px); line-height: 1.04; }
+      .intro p { margin-top: 17px; font-size: 13px; }
+      .project { position: static; width: 100%; min-width: 0; align-self: stretch; margin-top: clamp(72px, 10svh, 96px); }
+      .chart-wrap { height: clamp(190px, 56vw, 245px); }
+      .chart-toolbar { margin-top: 13px; }
+      .chart-tools { gap: 11px; }
+      .project-title { font-size: 18px; }
+          .controls-grid { gap: 14px 15px; }
+    }
+    @media (max-width: 390px) {
+      .frame { padding-left: 20px; padding-right: 20px; }
+      .metric-tabs { gap: 10px; }
+      .metric-tab, .tool-button { font-size: 8px; }
+      .chart-tools { gap: 8px; }
+      .chart-wrap { height: 190px; }
+      .chart-axis-y { display: none; }
+    }
+    @media (max-height: 760px) and (min-width: 761px) {
+      .intro { top: 28%; }
+      .project { bottom: 25px; }
+      .chart-wrap { height: 174px; }
+      .project-title { margin-top: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .boot-mark { animation: none !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  
+/* Eve sits immediately to the right of Adam's signature — never beside the project. */
+.bottom-identity { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+.signature { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; }
+.eve-identity {
+  position: relative !important; inset: auto !important; z-index: 1001;
+  display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center;
+  width: 42px; min-width: 42px; height: 48px; margin: 0; padding: 0; gap: 0;
+  border: 0 !important; outline: 0 !important; background: transparent !important; box-shadow: none !important;
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity 190ms ease, transform 210ms ease, visibility 0s linear;
+}
+.eve-identity.is-chat-hidden {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(4px) scale(.92);
+  transition: opacity 160ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+.si-launcher {
+  appearance: none; -webkit-appearance: none; position: relative; z-index: 1001;
+  appearance: none; -webkit-appearance: none;
+  width: 46px; height: 46px; min-width: 46px; min-height: 46px; padding: 0; margin: 0;
+  display: grid; place-items: center; border: 0 !important; border-radius: 50% !important;
+  outline: 0; background: transparent !important; box-shadow: none !important; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; isolation: isolate;
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), filter 260ms ease, box-shadow 180ms ease;
+}
+.si-launcher::before {
+  content: ""; position: absolute; z-index: -1; inset: -12px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(170,198,255,.26) 0%, rgba(154,174,255,.14) 36%, rgba(114,208,255,.06) 55%, transparent 76%);
+  filter: blur(12px); opacity: .54; pointer-events: none;
+  animation: eve-orb-aura 5.8s ease-in-out infinite;
+}
+.si-launcher::after { content: none; }
+@keyframes eve-orb-aura {
+  0%, 100% { opacity: .34; transform: scale(.9); }
+  50% { opacity: .78; transform: scale(1.13); }
+}
+.si-launcher:hover { transform: translateY(-2px) scale(1.045); filter: brightness(1.07); }
+.si-launcher:active { transform: scale(.96); }
+.si-launcher:focus-visible { outline: 1px solid rgba(208,224,255,.78); outline-offset: 4px; border-radius: 50% !important; box-shadow: none !important; }
+.eve-orb-shell { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0 !important; outline: 0 !important; border-radius: 50%; overflow: visible; isolation: isolate; background: transparent !important; box-shadow: none !important; }
+.eve-orb-art {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%;
+  object-fit: contain; border: 0 !important; outline: 0 !important; border-radius: 50%; background: transparent !important; box-shadow: none !important;
+  user-select: none; pointer-events: none;
+  filter: drop-shadow(0 2px 10px rgba(150,178,255,.25));
+  animation: eve-orb-float 7.5s ease-in-out infinite;
+}
+@keyframes eve-orb-float { 0%, 100% { transform: translateY(0) scale(.99); } 50% { transform: translateY(-2px) scale(1.025); } }
+.eve-label { display: block; margin-top: -1px; padding: 0; border: 0; color: #818895; font: 8.5px/1.2 var(--sans); letter-spacing: .02em; text-align: center; transition: color 180ms ease, opacity 180ms ease; }
+.eve-identity:hover .eve-label { color: #e8edf8; }
+.si-head-avatar { position: relative; display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; isolation: isolate; }
+.si-head-avatar::before { content: ""; position: absolute; z-index: -1; inset: -7px; border-radius: 50%; background: radial-gradient(circle, rgba(139,170,239,.25), rgba(177,151,229,.08) 52%, transparent 74%); filter: blur(6px); opacity: .4; transition: opacity 260ms ease, transform 260ms ease; }
+.si-head-avatar img { display: block; width: 38px; height: 38px; object-fit: contain; border: 0; border-radius: 50%; background: transparent; filter: drop-shadow(0 1px 5px rgba(100,125,180,.22)); }
+.si-panel.is-thinking .si-head-avatar::before { opacity: .95; transform: scale(1.28); animation: eve-thinking-aura 2.3s ease-in-out infinite; }
+.si-panel.is-thinking .si-head-avatar img { animation: eve-orb-float 2.6s ease-in-out infinite; }
+.si-panel.is-speaking .si-head-avatar::before { opacity: .8; animation: eve-thinking-aura 3.4s ease-in-out infinite; }
+.si-panel.is-speaking .si-head-avatar img { filter: drop-shadow(0 1px 8px rgba(100,145,226,.34)) brightness(1.035); }
+@keyframes eve-thinking-aura { 0%, 100% { opacity: .45; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.22); } }
+.si-backdrop {
+  position: fixed; z-index: 999; inset: 0; width: 100%; height: 100%; padding: 0;
+  border: 0; background: rgba(0,0,0,.28); opacity: 0; visibility: hidden;
+  pointer-events: none; transition: opacity 200ms ease, visibility 200ms ease;
+  backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
+}
+.si-backdrop.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
+.si-panel {
+  position: fixed; z-index: 1000; top: 53%; bottom: auto; left: 50%; right: auto;
+  width: min(466px, calc(100vw - 36px)); height: min(620px, calc(100dvh - 88px));
+  display: flex; flex-direction: column; overflow: hidden;
+  transform: translate(-50%, -46%) scale(.985); transform-origin: 50% 50%;
+  border: 1px solid #e7e7e7; border-radius: 19px; background: #fff; color: #111;
+  box-shadow: 0 30px 100px rgba(0,0,0,.38), 0 2px 10px rgba(0,0,0,.08);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 190ms ease, transform 220ms cubic-bezier(.2,.8,.2,1), visibility 190ms;
+  color-scheme: light;
+}
+.si-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.si-head { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 17px; border-bottom: 1px solid #ededed; background: #fff; }
+.si-identity { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.si-identity-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.si-name { color: #111; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.si-role { color: #777; font: 10.5px/1.3 var(--sans); }
+.si-head-actions { display: flex; align-items: center; gap: 8px; }
+.si-status { display: flex; align-items: center; gap: 6px; color: #777; font: 10px/1 var(--sans); white-space: nowrap; }
+.si-status-dot { width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: #222; box-shadow: none; }
+.si-status.is-thinking .si-status-dot { animation: si-status-pulse 1.2s ease-in-out infinite; }
+@keyframes si-status-pulse { 50% { opacity: .25; transform: scale(.75); } }
+.si-head-button { width: 31px; height: 31px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #777; cursor: pointer; transition: border-color 150ms ease, color 150ms ease, background 150ms ease; }
+.si-head-button:hover { color: #111; border-color: #e5e5e5; background: #f7f7f7; }
+.si-head-button:disabled { opacity: .3; cursor: default; }
+.si-head-button svg { width: 14px; height: 14px; }
+.si-messages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 19px 19px 15px; scrollbar-width: thin; scrollbar-color: #d5d5d5 transparent; }
+.si-welcome { padding: 5px 1px 18px; }
+.si-welcome-kicker { margin: 0 0 13px; color: #858585; font: 9px/1.2 var(--mono); letter-spacing: .16em; }
+.si-welcome-title { margin: 0; color: #111; font-size: 23px; line-height: 1.25; font-weight: 550; letter-spacing: -.05em; }
+.si-welcome-copy { max-width: 370px; margin: 10px 0 0; color: #626262; font-size: 12.5px; line-height: 1.72; }
+.si-welcome-topics { margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; }
+.si-welcome-topics-label { color: #777; font: 9px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.si-suggestions { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 8px; }
+.si-suggestion { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border: 0; border-bottom: 1px solid #efefef; border-radius: 0; background: transparent; color: #272727; text-align: left; font: 11.5px/1.4 var(--sans); cursor: pointer; transition: border-color 150ms ease, color 150ms ease; }
+.si-suggestion::after { content: "↗"; color: #a2a2a2; font-size: 11px; transition: transform 150ms ease, color 150ms ease; }
+.si-suggestion:hover { border-bottom-color: #c9c9c9; color: #000; background: transparent; }
+.si-suggestion:hover::after { color: #222; transform: translate(2px, -2px); }
+.si-suggestion:focus-visible { outline: 2px solid #777; outline-offset: 2px; }
+.si-message { display: flex; flex-direction: column; margin: 0 0 18px; animation: si-message-in 180ms ease both; }
+@keyframes si-message-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.si-message.user { align-items: flex-end; }
+.si-message.assistant { align-items: flex-start; }
+.si-message-label { margin: 0 0 5px 1px; color: #8a8a8a; font: 10px/1.3 var(--sans); }
+.si-message-body { max-width: 100%; padding: 0; border: 0; border-radius: 0; color: #222; background: transparent; font-size: 13px; line-height: 1.74; overflow-wrap: anywhere; }
+.si-message.user .si-message-body { max-width: 90%; padding: 10px 13px; border: 1px solid #ededed; border-radius: 13px 13px 4px 13px; background: #f5f5f5; color: #171717; }
+.si-message-body p { margin: 0 0 8px; }
+.si-message-body p:last-child { margin-bottom: 0; }
+.si-message-body strong, .si-message-body h3 { color: #111; }
+.si-message-body strong { font-weight: 600; }
+.si-message-body h3 { margin: 10px 0 5px; font-size: 13px; font-weight: 600; }
+.si-message-body code { padding: 1px 4px; border: 1px solid #e6e6e6; border-radius: 3px; background: #f5f5f5; color: #222; font: 10px var(--mono); }
+.si-message-body pre { max-width: 100%; overflow: auto; margin: 8px 0; padding: 10px; border: 1px solid #e7e7e7; border-radius: 8px; background: #f7f7f7; color: #222; font: 10px/1.6 var(--mono); }
+.si-message-body pre code { padding: 0; border: 0; background: transparent; }
+.si-message-body a { color: #111; text-decoration: underline; text-decoration-color: #aaa; text-underline-offset: 2px; }
+.si-message-body ul, .si-message-body ol { margin: 6px 0 6px 17px; padding: 0; }
+.si-message-body li { margin: 3px 0; }
+.si-table-wrap { max-width: 100%; overflow-x: auto; margin: 8px 0; border: 1px solid #e8e8e8; border-radius: 8px; }
+.si-message-body table { width: 100%; border-collapse: collapse; font-size: 10px; line-height: 1.5; }
+.si-message-body th, .si-message-body td { padding: 7px 8px; border-bottom: 1px solid #ececec; text-align: left; vertical-align: top; }
+.si-message-body th { color: #111; background: #f6f6f6; font-weight: 600; }
+.si-message-body td { color: #444; }
+.si-message-body tr:last-child td { border-bottom: 0; }
+.si-message-body .si-source-list { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #ededed; color: #777; font: 10px/1.6 var(--sans); }
+.si-message-body .si-source-list a { color: #444; text-decoration-color: #ccc; }
+.si-message-body .si-source-list a:hover { color: #000; text-decoration-color: #555; }
+.si-message-tools { display: flex; justify-content: flex-start; gap: 8px; margin: 5px 0 0 1px; opacity: 0; transition: opacity 140ms ease; }
+.si-message.assistant:hover .si-message-tools, .si-message.assistant:focus-within .si-message-tools { opacity: 1; }
+.si-copy { display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; border: 0; background: transparent; color: #888; font: 10px/1.3 var(--sans); cursor: pointer; }
+.si-copy:hover { color: #111; }
+.si-copy:focus-visible, .si-retry:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+.si-copy svg { width: 11px; height: 11px; }
+.si-retry { margin-top: 9px; padding: 6px 10px; border: 1px solid #e4e4e4; border-radius: 999px; background: #fff; color: #444; font: 11px var(--sans); cursor: pointer; }
+.si-retry:hover { border-color: #999; color: #111; }
+.si-typing { display: flex; align-items: center; gap: 8px; padding: 10px 2px 5px; color: #777; font: 11px var(--sans); }
+.si-typing-dots { display: inline-flex; align-items: center; gap: 3px; }
+.si-typing-dots i { width: 3px; height: 3px; border-radius: 50%; background: #333; animation: si-dot 1s ease-in-out infinite; }
+.si-typing-dots i:nth-child(2) { animation-delay: .14s; }
+.si-typing-dots i:nth-child(3) { animation-delay: .28s; }
+@keyframes si-dot { 0%, 60%, 100% { opacity: .28; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.si-composer { padding: 12px 15px max(13px, env(safe-area-inset-bottom)); border-top: 1px solid #ededed; background: #fff; }
+.si-input-wrap { display: flex; align-items: flex-end; gap: 8px; min-height: 46px; padding: 7px 7px 7px 11px; border: 1px solid #e1e1e1; border-radius: 12px; background: #fff; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.si-input-wrap:focus-within { border-color: #a5a5a5; box-shadow: 0 0 0 3px rgba(0,0,0,.035); }
+.si-input { flex: 1; width: 100%; max-height: 136px; min-height: 26px; resize: none; border: 0; outline: 0; background: transparent; color: #111; font: 13px/1.58 var(--sans); padding: 3px 0; }
+.si-input::placeholder { color: #999; opacity: 1; }
+.si-send { width: 31px; height: 31px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #111; border-radius: 50%; background: #111; color: #fff; cursor: pointer; transition: opacity 140ms ease, transform 140ms ease, background 140ms ease; }
+.si-send:hover { background: #333; transform: translateY(-1px); }
+.si-send:disabled { opacity: .4; cursor: default; }
+.si-send svg { width: 14px; height: 14px; }
+.si-send.is-stop, .si-send.is-stop:hover { border-color: #222; background: #eee; color: #111; }
+.si-composer-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; margin: 7px 2px 0; color: #929292; font: 9px/1.45 var(--sans); }
+.si-composer-note span:last-child { text-align: right; }
+.skip-link { position: absolute; left: 16px; top: 12px; z-index: 6100; transform: translateY(-160%); padding: 8px 11px; border-radius: 4px; background: #fff; color: #000; font-size: 12px; }
+.skip-link:focus { transform: translateY(0); }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .si-panel { width: min(454px, calc(100vw - 36px)); }
+}
+@media (max-width: 760px) {
+  .project { position: relative; z-index: auto; right: auto; max-height: none; overflow: visible; scrollbar-width: auto; }
+  .bottom-identity { position: static; align-self: flex-start; flex-direction: row; align-items: center; justify-content: flex-start; width: max-content; max-width: 100%; margin-top: 58px; padding-bottom: 48px; gap: 14px; }
+  .eve-identity { position: relative !important; inset: auto !important; flex: 0 0 46px; }
+  .si-panel { top: 50%; bottom: auto; left: 50%; width: calc(100vw - 20px); height: min(620px, calc(100dvh - 24px)); transform: translate(-50%, -48%) scale(.985); border-radius: 18px; }
+  .si-panel.is-open { transform: translate(-50%, -50%) scale(1); }
+  .si-head { min-height: 58px; padding: 9px 12px; }
+  .si-messages { padding: 15px 14px 12px; }
+  .si-composer { padding: 9px 10px max(10px, env(safe-area-inset-bottom)); }
+  .si-message-tools { opacity: 1; }
+  .bottom-identity { margin-top: 68px; padding-bottom: 48px; flex-direction: row; align-items: center; }
+}
+@media (max-width: 390px) {
+  .si-panel { width: calc(100vw - 12px); }
+  .si-composer-note { font-size: 8px; gap: 2px 8px; }
+  .si-composer-note span:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-launcher::before, .si-launcher::after, .si-head-avatar::before { animation: none !important; }
+  .si-launcher::before { opacity: .45; }
+  .si-launcher, .si-backdrop, .si-panel, .eve-orb-art, .si-message, .si-typing-dots i, .si-status-dot, .eve-identity { transition: none !important; animation: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="boot-screen" id="boot-screen" aria-hidden="true"><img class="boot-mark" src="./adam-mark.webp" alt="" width="96" height="96"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="frame" id="main-content" aria-label="Personal page">
+    <div class="brand-area" id="brand-area">
+      <button class="brand-trigger" id="brand-trigger" type="button" aria-label="Open Adam's links" aria-expanded="false" aria-controls="brand-menu">
+        <img class="brand-mark" src="./adam-mark.webp" alt="" width="40" height="40" fetchpriority="high">
+        <span class="brand-wordmark">Adam</span>
+      </button>
+      <div class="brand-menu" id="brand-menu" aria-label="Adam's links" hidden>
+        <a class="brand-menu-link" href="https://x.com/AdamXMars" target="_blank" rel="noopener noreferrer" aria-label="Open Adam on X">
+          <span class="brand-menu-icon x-menu-icon" aria-hidden="true">𝕏</span><span>X</span><span class="brand-menu-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="brand-menu-link" href="https://github.com/Adam-Xsi" target="_blank" rel="noopener noreferrer" aria-label="Open Adam on GitHub">
+          <svg class="brand-menu-icon github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.304.762-1.604-2.665-.3-5.467-1.332-5.467-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.628-5.48 5.922.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.29 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"/></svg>
+          <span>GitHub</span><span class="brand-menu-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="intro" aria-label="Introduction">
+      <h1>Exploring systems.</h1>
+      <p>Intelligence · Engineering · Business</p>
+    </section>
+
+    <section class="project" aria-labelledby="project-title">
+      <div class="project-rule"></div>
+      <p class="project-eyebrow">Selected work</p>
+
+      <div class="chart-toolbar" aria-label="Graph controls">
+        <div class="metric-tabs" role="group" aria-label="Model output">
+          <button class="metric-tab" id="etch-tab" type="button" aria-pressed="true">ETCH RATE</button>
+          <button class="metric-tab" id="deposition-tab" type="button" aria-pressed="false">DEPOSITION</button>
+        </div>
+        <div class="chart-tools">
+          <button class="tool-button" id="scale-toggle" type="button" aria-pressed="false" title="Switch between linear and logarithmic scale">LOG</button>
+          <button class="tool-button" id="compare-toggle" type="button" aria-pressed="false" title="Compare pressure scenarios">COMPARE</button>
+          <button class="tool-button" id="reset-zoom" type="button" title="Reset graph zoom" disabled>RESET</button>
+          <button class="tool-button" id="export-csv" type="button" title="Export plotted data as CSV">CSV ↓</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chart-wrap">
+        <svg class="chart" id="scientific-chart" viewBox="0 0 620 220" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="none">
+          <title id="chart-title">Interactive process model graph</title>
+          <desc id="chart-description">Calculated etch rate or deposited thickness across temperature using the simplified equations in the Process Simulator repository. Hover to inspect values, drag to zoom horizontally, and adjust process parameters below.</desc>
+          <g id="grid-layer"></g>
+          <g id="compare-layer"></g>
+          <path class="chart-curve" id="main-curve" d=""></path>
+          <line class="selected-line" id="selected-line" x1="0" x2="0" y1="12" y2="184" visibility="hidden"></line>
+          <circle class="selected-point" id="selected-point" cx="0" cy="0" r="4" visibility="hidden"></circle>
+          <line class="hover-line" id="hover-line" x1="0" x2="0" y1="12" y2="184" visibility="hidden"></line>
+          <circle class="hover-point" id="hover-point" cx="0" cy="0" r="3.5" visibility="hidden"></circle>
+          <rect class="selection" id="selection-rect" x="0" y="12" width="0" height="172" visibility="hidden"></rect>
+          <rect class="plot-hit" id="plot-hit" x="62" y="12" width="544" height="172"></rect>
+          <g id="axis-layer"></g>
+        </svg>
+        <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+      </div>
+      <div class="chart-readout">
+        <span id="readout-axis">TEMPERATURE · K</span>
+        <span id="readout-value">SELECTED <strong>673 K</strong></span>
+      </div>
+      <div class="legend" id="legend" aria-label="Graph legend">
+        <span class="legend-item"><i class="legend-swatch main"></i>Current pressure</span>
+        <span class="legend-item"><i class="legend-swatch dash"></i>Pressure comparison</span>
+      </div>
+
+      <h2 class="project-title" id="project-title">Process Simulator</h2>
+      <p class="project-description">Semiconductor etching &amp; deposition modeling.</p>
+      <a class="project-link" href="https://github.com/Adam-Xsi/process-simulator" target="_blank" rel="noopener noreferrer">Repository <span class="arrow">↗</span></a>
+
+      <details class="parameters" id="parameters">
+        <summary>Adjust parameters <span id="parameter-summary" aria-hidden="true">673 K · 50 Pa · 60 s · 100 sccm</span></summary>
+        <div class="controls-grid">
+          <div class="control">
+            <div class="control-top"><label for="temperature">Temperature</label><output id="temperature-value" for="temperature">673 K</output></div>
+            <input id="temperature" type="range" min="300" max="800" step="1" value="673" aria-label="Temperature in kelvin">
+          </div>
+          <div class="control">
+            <div class="control-top"><label for="pressure">Pressure</label><output id="pressure-value" for="pressure">50 Pa</output></div>
+            <input id="pressure" type="range" min="10" max="200" step="1" value="50" aria-label="Pressure in pascals">
+          </div>
+          <div class="control">
+            <div class="control-top"><label for="duration">Process time</label><output id="duration-value" for="duration">60 s</output></div>
+            <input id="duration" type="range" min="10" max="300" step="1" value="60" aria-label="Process time in seconds">
+          </div>
+          <div class="control">
+            <div class="control-top"><label for="gas-flow">Gas flow</label><output id="gas-flow-value" for="gas-flow">100 sccm</output></div>
+            <input id="gas-flow" type="range" min="10" max="300" step="1" value="100" aria-label="Gas flow in standard cubic centimetres per minute">
+          </div>
+        </div>
+        <div class="parameter-foot">
+          <span>MODEL OUTPUT</span>
+          <strong id="model-output">0.0004 nm/s</strong>
+        </div>
+        <p class="model-note">Simplified single-step model from the repository. Time affects deposition thickness, not etch rate.</p>
+        <details class="model-insight">
+          <summary>Equations &amp; local sensitivity</summary>
+          <div class="model-equations">
+            <p><strong>Etch rate</strong><code>r = 0.02 · F · exp(−0.5 / (8.617 × 10⁻⁵ · T)) · √(P / 100)</code></p>
+            <p><strong>Deposited thickness</strong><code>d = 0.3 · r · t</code></p>
+          </div>
+          <p class="sensitivity-caption">Local elasticity at the current settings · approximate output change for a 1% parameter change.</p>
+          <table class="sensitivity-table">
+            <thead><tr><th>Parameter</th><th>Output response</th></tr></thead>
+            <tbody id="sensitivity-body"><tr><td colspan="2">Adjust parameters to calculate sensitivity.</td></tr></tbody>
+          </table>
+          <p class="model-note">No uncertainty band is shown: the repository does not define a calibrated uncertainty model or experimental validation dataset.</p>
+        </details>
+      </details>
+
+    </section>
+
+    <div class="bottom-identity" aria-label="Adam and Eve assistant">
+      <div class="signature" aria-label="Adam">Adam</div>
+      <div class="eve-identity" aria-label="Eve assistant">
+        <button class="si-launcher" id="si-launcher" type="button" aria-label="Open Eve, Adam’s personal assistant" aria-expanded="false" aria-controls="si-panel" title="Talk to Eve">
+          <span class="eve-orb-shell" aria-hidden="true">
+            <img class="eve-orb-art" src="./eve-orb-premium.webp" alt="" width="640" height="640" fetchpriority="high" decoding="async">
+          </span>
+        </button>
+        <span class="eve-label">Eve</span>
+      </div>
+    </div>
+  </main>
+
+  
+
+  <!-- Eve opens only when a visitor selects her orbital avatar. -->
+  <button class="si-backdrop" id="si-backdrop" type="button" tabindex="-1" aria-label="Close Eve chat"></button>
+  <section class="si-panel" id="si-panel" role="dialog" aria-modal="true" aria-labelledby="si-dialog-title" aria-hidden="true" tabindex="-1">
+    <header class="si-head">
+      <div class="si-identity">
+        <span class="si-head-avatar" aria-hidden="true"><img src="./eve-orb-premium.webp" alt="" width="640" height="640"></span>
+        <div class="si-identity-copy">
+          <div class="si-name" id="si-dialog-title">Eve</div>
+          <div class="si-role">Adam’s personal assistant</div>
+        </div>
+      </div>
+      <div class="si-head-actions">
+        <div class="si-status" id="si-status" aria-live="polite"><i class="si-status-dot"></i><span id="si-status-text">Available</span></div>
+        <button class="si-head-button" id="si-new-chat" type="button" aria-label="Start a new conversation" title="New conversation">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 6A5.5 5.5 0 1 0 13.5 9M13.2 2.5V6h-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="si-head-button" id="si-close" type="button" aria-label="Close Eve assistant" title="Close">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="si-messages" id="si-messages" aria-live="polite" aria-relevant="additions text">
+      <div class="si-welcome" id="si-welcome">
+        <div class="si-welcome-kicker">EVE</div>
+        <h2 class="si-welcome-title">Hello. I’m Eve.</h2>
+        <p class="si-welcome-copy">I can help you understand Adam’s ideas, explore his projects, and discuss the technologies shaping our future.</p>
+        <div class="si-welcome-topics">
+          <div class="si-welcome-topics-label">Adam’s philosophy</div>
+          <div class="si-suggestions" aria-label="Explore Adam’s interests">
+            <button class="si-suggestion" type="button" data-prompt="Explain Adam’s perspective on superintelligence and the Singularity, including what is uncertain.">Superintelligence &amp; the Singularity</button>
+            <button class="si-suggestion" type="button" data-prompt="Explain Adam’s views on energy, infrastructure and business, including the assumptions and risks.">Energy, infrastructure &amp; business</button>
+            <button class="si-suggestion" type="button" data-prompt="Introduce Adam’s Process Simulator, explain the simplified model, its parameters and limitations.">Process Simulator</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="si-composer" id="si-form">
+      <div class="si-input-wrap">
+        <textarea class="si-input" id="si-input" rows="1" maxlength="3000" placeholder="Ask Eve anything…" aria-label="Ask Eve anything"></textarea>
+        <button class="si-send" id="si-send" type="submit" aria-label="Send message">
+          <svg id="si-send-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg id="si-send-stop" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden><rect x="4" y="4" width="8" height="8" rx="1" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="si-composer-note"><span>Free · Shared daily allowance</span><span title="No analytics or behaviour profiling. Recent chat history stays in this tab. The server applies a temporary request limit to prevent abuse. Avoid sharing sensitive information.">Private tab history</span></div>
+    </form>
+  </section>
+
+  <script src="./brand.js" defer></script>
+  <script src="./app.js" defer></script>
+  <noscript><style>.boot-screen{display:none!important}</style></noscript>
+
+
+
+</body>
+</html>

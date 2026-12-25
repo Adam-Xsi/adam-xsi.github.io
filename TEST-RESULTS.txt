@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: safeCalculate respects operator precedence and scientific functions
+ok 1 - safeCalculate respects operator precedence and scientific functions
+  ---
+  duration_ms: 2.83435
+  type: 'test'
+  ...
+# Subtest: safeCalculate rejects unsupported syntax and non-finite results
+ok 2 - safeCalculate rejects unsupported syntax and non-finite results
+  ---
+  duration_ms: 3.400591
+  type: 'test'
+  ...
+# Subtest: unit conversion handles length, pressure, and temperature
+ok 3 - unit conversion handles length, pressure, and temperature
+  ---
+  duration_ms: 0.844149
+  type: 'test'
+  ...
+# Subtest: unit conversion rejects incompatible units and below-absolute-zero values
+ok 4 - unit conversion rejects incompatible units and below-absolute-zero values
+  ---
+  duration_ms: 0.390497
+  type: 'test'
+  ...
+# Subtest: process model matches the graph equations and enforces slider limits
+ok 5 - process model matches the graph equations and enforces slider limits
+  ---
+  duration_ms: 0.511629
+  type: 'test'
+  ...
+# Subtest: unit conversion preserves SI prefix and bit/byte case distinctions
+ok 6 - unit conversion preserves SI prefix and bit/byte case distinctions
+  ---
+  duration_ms: 0.583057
+  type: 'test'
+  ...
+# Subtest: message preparation preserves the newest prompt when old tab history reaches the context budget
+ok 7 - message preparation preserves the newest prompt when old tab history reaches the context budget
+  ---
+  duration_ms: 0.290636
+  type: 'test'
+  ...
+# Subtest: message preparation rejects a single overlong message
+ok 8 - message preparation rejects a single overlong message
+  ---
+  duration_ms: 0.267762
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.673093
+
+Additional release checks:
+- HTML structure parsed successfully.
+- 57 unique HTML IDs; no duplicates.
+- All 13 local HTML asset references exist.
+- site.webmanifest, vercel.json, and knowledge/adam.json parse as valid JSON.
+- Legacy non-Latin signature characters and decorative signature glyph are absent from the site and README.
+- JavaScript syntax checks passed for brand.js, app.js, and api/chat.js.
+- Visual browser screenshot test was not completed in this container; verify final spacing on a real desktop and phone before public launch.

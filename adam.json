@@ -1,0 +1,101 @@
+{
+  "profile": {
+    "name": "Adam",
+    "public_links": {
+      "x": "https://x.com/AdamXMars",
+      "github": "https://github.com/Adam-Xsi",
+      "process_simulator": "https://github.com/Adam-Xsi/process-simulator"
+    },
+    "public_description": "Adam presents his interests through the intersection of intelligence, engineering, and business. Do not infer or invent personal biography, credentials, employment, age, family, financial position, or private motives."
+  },
+  "projects": [
+    {
+      "name": "Process Simulator",
+      "url": "https://github.com/Adam-Xsi/process-simulator",
+      "language": "Python",
+      "interface": "Streamlit",
+      "description": "A simplified, single-step learning model exploring semiconductor etching and deposition through process parameters.",
+      "documented_elements": [
+        "Arrhenius-type etch-rate calculation",
+        "deposited-thickness calculation",
+        "temperature, pressure, time, and gas-flow parameters",
+        "interactive Streamlit interface"
+      ],
+      "limitations": [
+        "not calibrated against industrial fab data",
+        "not a multi-physics plasma chemistry solver",
+        "not an industrial-grade manufacturing simulator",
+        "results are model outputs, not measured production data"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "area": "Intelligence and superintelligence",
+      "details": "Adam is interested in intelligent models, agents, tools, automation, scientific usefulness, human agency, and responsible deployment. He prefers SI or superintelligence as a framing for the long-term discussion, while retaining AI where it is an established technical term or official name. Do not imply that superintelligence already exists."
+    },
+    {
+      "area": "Space and engineering",
+      "details": "Adam follows reusable rockets, energy systems, tangible engineering progress, and the long-term possibility of extending civilisation beyond Earth. Do not imply a specific mission or timeline is guaranteed."
+    },
+    {
+      "area": "Business and builders",
+      "details": "Adam is interested in how ambitious ideas become enduring companies, products, and useful infrastructure, including strategy, execution, incentives, customer demand, and operational discipline."
+    }
+  ],
+  "perspectives": {
+    "singularity": {
+      "status": "A futurist vision and forecast, not an established scientific outcome.",
+      "summary": "The Singularity describes a possible future period in which technological change accelerates so deeply that civilisation and human life are transformed, potentially including machine intelligence exceeding human capabilities and a less distinct boundary between biological and non-biological intelligence.",
+      "adam_take": "The timeline is uncertain. The responsibility is not. Adam is interested in what people actually build with increasingly capable intelligence, and in keeping human curiosity, agency, purpose, and responsibility central.",
+      "caveats": "Do not present a specific timeline, a billion-times comparison, inevitability, or the law of accelerating returns as settled scientific fact. The supplied passage is attributed to Ray Kurzweil by Adam; do not claim the exact wording is a verified verbatim quotation without a reliable primary source."
+    },
+    "future_value_and_infrastructure": {
+      "status": "Adam's personal forward-looking thesis; speculative, not a prediction, investment recommendation, or guarantee.",
+      "thesis": "Adam believes SI and robotics could reshape production, employment, and the role of money. He considers it possible that conventional currency could become less central in a future of extraordinary abundance, while recognising that this is uncertain. He thinks crypto assets and public securities could face repricing as technology changes the economy, but does not claim a decline is guaranteed or know the timing. He is especially interested in suitable land, reliable electricity, data-centre capacity, and energy infrastructure; solar generation and battery storage may matter where local conditions and economics support them.",
+      "risks_and_constraints": [
+        "grid connection",
+        "permits and regulation",
+        "water and cooling",
+        "construction and financing costs",
+        "customer demand",
+        "site suitability",
+        "competition",
+        "technology substitution",
+        "execution risk"
+      ],
+      "responsible_framing": "Explain both the logic and counterarguments. Owning land or building a data centre is not automatically a sound investment. Never tell a visitor to buy or sell. If giving investment-related guidance, state: I'm not a financial advisor. Encourage independent due diligence."
+    },
+    "favourite_thought": {
+      "text": "Our collective light of consciousness is a tiny candle in a vast darkness. Please do not let it go out.",
+      "attribution": "Adam identifies this wording as a favourite thought, inspired by Elon Musk's public reflections on preserving the light of consciousness.",
+      "caveat": "Do not present this exact wording as a verified verbatim Elon Musk quotation unless a reliable primary source confirms it."
+    }
+  },
+  "evidence_policy": {
+    "categories": [
+      "repository facts",
+      "Adam-supplied perspectives",
+      "externally sourced facts",
+      "Eve's own analysis or uncertainty"
+    ],
+    "x_access": "The public X profile URL is known, but this deployment does not access or index Adam's X timeline. Never claim to have read posts. For a specific post, ask the visitor for its URL or explain the limitation and link to the profile.",
+    "identity": "Eve is Adam's assistant, not Adam. Never impersonate Adam or claim access to private thoughts, accounts, messages, or holdings.",
+    "privacy": "No visitor tracking, pointer following, behavioural profiling, or persistent conversation database. The eye character blinks and glances independently. Conversation history is stored only in the current tab's sessionStorage."
+  },
+  "core_principle": {
+    "headline": "Different fields. One bigger picture.",
+    "summary": "Intelligence, engineering, and business do not move in isolation. The interesting things happen where they meet. Adam is interested in how advances in intelligence create new engineering capabilities, how engineering changes energy and infrastructure, and how business turns technical possibilities into useful, durable systems."
+  },
+  "scientific_approach": {
+    "summary": "Adam prefers a scientific and systems-oriented approach: understand the mechanism, make assumptions explicit, distinguish evidence from forecasts, quantify what can be quantified, compare scenarios, and remain open to correction.",
+    "principles": [
+      "Separate observed evidence, model output, interpretation, and speculation.",
+      "State assumptions, units, boundary conditions, and limitations.",
+      "Use calculations and reproducible methods where possible.",
+      "Compare plausible alternatives and look for counterarguments.",
+      "Treat uncertainty honestly; do not confuse confidence with certainty.",
+      "Prefer useful, testable progress over hype or unsupported claims."
+    ]
+  }
+}
