@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   const intents = [
-    { key: 'greeting', pattern: /^(hi|hello|hey|yo|good morning|good evening|привет|здравствуй|здравствуйте|добрый день|доброе утро|добрый вечер)[!.\s]*$/i,
+    { key: 'greeting', pattern: /^(hi|hello|hey|yo|good morning|good evening|привет|здравствуй|здравствуйте|добрый день|доброе утро|добрый вечер)(?:\s+eve)?[!.\s]*$/i,
       replies: [
         'Hello. I’m Eve — a small local guide for this digital space. What would you like to explore?',
         'Hey. The signal is clear. I can guide you around the projects, the model, and the interactive experiments.',
@@ -19,7 +19,7 @@
       ] },
     { key: 'project', pattern: /(process simulator|semiconductor|etch|deposition|process model|симулятор|полупровод|травлен|осажден|осаждение)/i,
       replies: [
-        'Process Simulator is a Python learning project exploring semiconductor etching and deposition. Its simplified model uses temperature, pressure, process time, and gas flow. The preview on this page follows the repository equations.',
+        'Process Simulator is an educational Python model exploring semiconductor etching and deposition. Its simplified model uses temperature, pressure, process time, and gas flow. The preview on this page follows the repository equations.',
         'The project models an Arrhenius-type etch rate and a simplified deposition thickness. It is a single-step educational model, not a calibrated industrial fab simulator or a plasma-chemistry solver.'
       ],
       links: [{ label: 'Open Process Simulator on GitHub', url: 'https://github.com/Adam-Xsi/process-simulator' }] },
@@ -28,7 +28,7 @@
         'The approach is to separate observed evidence, model output, interpretation, and speculation. Make assumptions, units, and boundary conditions visible; compare alternatives; and remain open to correction.',
         'A useful model is not the same as reality. State what is known, what has been assumed, and where the model stops being reliable.'
       ] },
-    { key: 'x', pattern: /(^|\b)(x|twitter|profile|профиль|твиттер|аккаунт)(\b|$)/i,
+    { key: 'x', pattern: /(^|\b)(x|twitter|твиттер|аккаунт)(\b|$)/i,
       replies: ['The public X profile is linked here. I can open the profile for you, but I do not read or index its timeline.'],
       links: [{ label: 'Open X profile', url: 'https://x.com/AdamXMars' }] },
     { key: 'github', pattern: /(github|git hub|repository|repo|source code|гитхаб|репозитор|исходн)/i,

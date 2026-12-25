@@ -38,9 +38,9 @@ Eve can introduce the Process Simulator, explain the site's scientific approach,
 
 The preview mirrors the simplified equations in [Adam-Xsi/process-simulator](https://github.com/Adam-Xsi/process-simulator):
 
-- Etch rate: ( r = k \cdot F \cdot \exp(-E_a/(k_B T)) \cdot \sqrt{P/100} )
-- Deposited thickness: ( d = r \cdot 0.3 \cdot t )
-- (k = 0.02), (E_a = 0.5\,eV), and (k_B = 8.617\times10^{-5}\,eV/K).
+- Etch rate: `r = k × F × exp(−Ea / (kB × T)) × √(P / 100)`
+- Deposited thickness: `d = r × 0.3 × t`
+- Constants: `k = 0.02`, `Ea = 0.5 eV`, and `kB = 8.617 × 10⁻⁵ eV/K`.
 
 The preview retains the repository's input ranges: 300–800 K, 10–200 Pa, 10–300 s, and 10–300 sccm.
 
