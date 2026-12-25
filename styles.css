@@ -547,3 +547,28 @@ body{
 @media(hover:none){
   .domain-card:hover,.project-card:hover{transform:none}
 }
+
+
+/* Final HUD alignment and native canvas proportions */
+@media(min-width:761px){
+  .arena-fighter-status:not(.arena-rival-status){grid-template-columns:108px minmax(0,1fr) 18px}
+  .arena-rival-status{grid-template-columns:18px minmax(0,1fr) 108px}
+}
+@media(min-width:761px) and (max-width:980px){
+  .arena-fighter-status:not(.arena-rival-status){grid-template-columns:85px minmax(0,1fr) 16px}
+  .arena-rival-status{grid-template-columns:16px minmax(0,1fr) 85px}
+}
+@media(max-width:760px){
+  .arena-fighter-status:not(.arena-rival-status){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+  .arena-fighter-status:not(.arena-rival-status) .arena-fighter-id{grid-column:1;grid-row:1}
+  .arena-fighter-status:not(.arena-rival-status) .arena-round-pips{grid-column:2;grid-row:1;justify-content:flex-end}
+  .arena-fighter-status:not(.arena-rival-status) .arena-health-block{grid-column:1/-1;grid-row:2}
+  .arena-rival-status{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto}
+  .arena-rival-status .arena-round-pips{grid-column:1;grid-row:1;justify-content:flex-start}
+  .arena-rival-status .arena-fighter-id{grid-column:2;grid-row:1;align-items:flex-end}
+  .arena-rival-status .arena-health-block{grid-column:1/-1;grid-row:2}
+  .arena-stage canvas{min-height:0;object-fit:contain}
+}
+@media(max-width:520px){
+  .arena-stage canvas{min-height:0;object-fit:contain}
+}

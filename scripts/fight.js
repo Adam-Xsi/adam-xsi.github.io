@@ -38,6 +38,7 @@
     phase: document.getElementById('fight-phase'),
     status: document.getElementById('fight-status'),
     combo: document.getElementById('fight-combo'),
+    comboCount: document.querySelector('#fight-combo strong'),
     announcer: document.getElementById('fight-announcer')
   };
 
@@ -48,6 +49,7 @@
     playerRounds: 0,
     rivalRounds: 0,
     playerCombo: 0,
+    comboDisplayTime: 0,
     lastPlayerHit: -2000,
     hitStop: 0,
     shake: 0,
@@ -107,7 +109,9 @@
     state.clock = 60;
     state.phaseTime = 0;
     state.playerCombo = 0;
+    state.comboDisplayTime = 0;
     state.lastPlayerHit = -2000;
+    if (ui.combo) ui.combo.hidden = true;
     player = makeFighter('player');
     rival = makeFighter('rival');
     setStatus('ROUND ' + (state.playerRounds + state.rivalRounds + 1) + ' / FIGHT', 'LIVE');
@@ -211,9 +215,10 @@
     if (attacker.side === 'player' && !isGuarded) {
       state.playerCombo = core.nextCombo(state.playerCombo, state.lastPlayerHit, performance.now());
       state.lastPlayerHit = performance.now();
+      state.comboDisplayTime = 1.25;
       if (ui.combo) {
         ui.combo.hidden = false;
-        ui.combo.innerHTML = '<strong>' + state.playerCombo + '</strong><span>HIT COMBO</span>';
+        if (ui.comboCount) ui.comboCount.textContent = String(state.playerCombo);
       }
     }
     if (isGuarded) setStatus('GUARD / CHIP DAMAGE', 'BLOCK');
@@ -337,6 +342,8 @@
 
   function update(dt) {
     state.elapsed += dt;
+    state.comboDisplayTime = Math.max(0, state.comboDisplayTime - dt);
+    if (state.comboDisplayTime === 0 && ui.combo) ui.combo.hidden = true;
     player.comboOpen = Math.max(0, player.comboOpen - dt);
     rival.comboOpen = Math.max(0, rival.comboOpen - dt);
     if (state.phase === 'idle' || state.phase === 'matchover') return;
@@ -380,7 +387,7 @@
     ctx.restore();
   }
 
-  function drawBackdrop() {
+  function drawBackdrop(dt) {
     const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
     sky.addColorStop(0, '#07110f');
     sky.addColorStop(0.55, '#0b1917');
@@ -424,7 +431,7 @@
       ctx.fillStyle = 'rgba(123, 255, 193,' + drop.alpha.toFixed(2) + ')';
       ctx.font = '12px monospace';
       ctx.fillText(drop.glyph, drop.x, drop.y);
-      drop.y += drop.speed / 60;
+      drop.y += drop.speed * dt;
       if (drop.y > 290) {
         drop.y = -Math.random() * 180;
         drop.glyph = Math.random() > 0.5 ? '1' : '0';
@@ -805,13 +812,15 @@
     }
   }
 
+  let renderDelta = 1 / 60;
+
   function draw() {
     if (!ctx) return;
     ctx.save();
     const shakeX = state.shake ? (Math.random() - 0.5) * state.shake : 0;
     const shakeY = state.shake ? (Math.random() - 0.5) * state.shake : 0;
     ctx.translate(shakeX, shakeY);
-    drawBackdrop();
+    drawBackdrop(renderDelta);
     drawFighter(player);
     drawFighter(rival);
     drawParticles();
@@ -845,6 +854,7 @@
     raf = 0;
     if (!visible || document.hidden) return;
     const dt = lastFrame ? Math.min(0.033, (now - lastFrame) / 1000) : 0;
+    renderDelta = dt || 1 / 60;
     lastFrame = now;
     update(dt);
     particles.forEach((particle) => {
