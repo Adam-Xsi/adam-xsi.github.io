@@ -1,0 +1,255 @@
+{
+ "format": 1,
+ "config": {
+  "vocab_size": 75,
+  "context": 128,
+  "n_layer": 4,
+  "n_head": 4,
+  "d_model": 128
+ },
+ "params": 813568,
+ "vocab": "\n !\"'(),-.0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+ "bytes": 1629440,
+ "tensors": {
+  "tok_emb.weight": {
+   "offset": 0,
+   "shape": [
+    75,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "pos_emb.weight": {
+   "offset": 19200,
+   "shape": [
+    128,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.0.ln1.weight": {
+   "offset": 51968,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.0.attn.qkv.weight": {
+   "offset": 52480,
+   "shape": [
+    384,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.0.attn.proj.weight": {
+   "offset": 150784,
+   "shape": [
+    128,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.0.ln2.weight": {
+   "offset": 183552,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.0.mlp.fc.weight": {
+   "offset": 184064,
+   "shape": [
+    512,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.0.mlp.proj.weight": {
+   "offset": 315136,
+   "shape": [
+    128,
+    512
+   ],
+   "dtype": "float16"
+  },
+  "blocks.1.ln1.weight": {
+   "offset": 446208,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.1.attn.qkv.weight": {
+   "offset": 446720,
+   "shape": [
+    384,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.1.attn.proj.weight": {
+   "offset": 545024,
+   "shape": [
+    128,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.1.ln2.weight": {
+   "offset": 577792,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.1.mlp.fc.weight": {
+   "offset": 578304,
+   "shape": [
+    512,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.1.mlp.proj.weight": {
+   "offset": 709376,
+   "shape": [
+    128,
+    512
+   ],
+   "dtype": "float16"
+  },
+  "blocks.2.ln1.weight": {
+   "offset": 840448,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.2.attn.qkv.weight": {
+   "offset": 840960,
+   "shape": [
+    384,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.2.attn.proj.weight": {
+   "offset": 939264,
+   "shape": [
+    128,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.2.ln2.weight": {
+   "offset": 972032,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.2.mlp.fc.weight": {
+   "offset": 972544,
+   "shape": [
+    512,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.2.mlp.proj.weight": {
+   "offset": 1103616,
+   "shape": [
+    128,
+    512
+   ],
+   "dtype": "float16"
+  },
+  "blocks.3.ln1.weight": {
+   "offset": 1234688,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.3.attn.qkv.weight": {
+   "offset": 1235200,
+   "shape": [
+    384,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.3.attn.proj.weight": {
+   "offset": 1333504,
+   "shape": [
+    128,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.3.ln2.weight": {
+   "offset": 1366272,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  },
+  "blocks.3.mlp.fc.weight": {
+   "offset": 1366784,
+   "shape": [
+    512,
+    128
+   ],
+   "dtype": "float16"
+  },
+  "blocks.3.mlp.proj.weight": {
+   "offset": 1497856,
+   "shape": [
+    128,
+    512
+   ],
+   "dtype": "float16"
+  },
+  "ln_f.weight": {
+   "offset": 1628928,
+   "shape": [
+    128
+   ],
+   "dtype": "float32"
+  }
+ },
+ "training": {
+  "step": 10000,
+  "val_loss": 1.206
+ },
+ "heads": [
+  {
+   "layer": 0,
+   "head": 3,
+   "kind": "previous",
+   "label": "Previous character",
+   "score": 0.587,
+   "note": "Puts 59% of its attention on the previous character in random sequences."
+  }
+ ],
+ "method": "Each head was scored on 256 sequences made of 64 characters repeated twice. A previous-character head puts at least 50% of its attention one position back. An induction-like head puts at least 20% on the character that followed the earlier occurrence. Spreading attention evenly would give 1.1%. Only the strongest head of each kind is marked. No induction-like head was found in this model; the highest score was 0.6%.",
+ "distances": [
+  3.67,
+  4.69,
+  6.05,
+  2.24,
+  3.33,
+  4.15,
+  4.04,
+  4.79,
+  5.27,
+  5.45,
+  4.37,
+  3.5,
+  5.14,
+  17.35,
+  11.21,
+  5.29
+ ]
+}
